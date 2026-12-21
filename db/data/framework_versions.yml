@@ -1,5 +1,5 @@
 # This file is auto-generated. Do not edit manually. Use rake framework:release:{current,major,minor,patch}
-latest: 3.4.7
+latest: 3.4.8
 versions:
 - number: 0.0.1
   released_at: '2024-06-22'
@@ -107,3 +107,5 @@ versions:
   released_at: '2026-11-06'
 - number: 3.4.7
   released_at: '2026-11-23'
+- number: 3.4.8
+  released_at: '2026-12-21'
