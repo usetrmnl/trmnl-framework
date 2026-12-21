@@ -161,3 +161,21 @@ test('keeps a fitted value inside a layout shorter than its max height', async (
   }));
   expect(result.phraseBottom).toBeLessThanOrEqual(result.layoutBottom);
 });
+
+test('keeps the tails of letters on the last fitted line inside the columns that clip it', async ({ page }) => {
+  await openRuntimePage(page);
+  await mountFixture(page, {
+    html: `<div class="view view--full"><div class="layout"><div class="columns"><div class="column"><div class="richtext">
+      <span id="phrase" class="value value--xxxlarge" data-value-fit="true" data-value-fit-max-height="340" style="display: block;">Good morning, Mom. I'm coming for lunch today.</span>
+    </div></div></div></div></div>`,
+  });
+  await runTerminalize(page);
+
+  const result = await page.locator('#phrase').evaluate((phrase) => {
+    const range = document.createRange();
+    range.selectNodeContents(phrase);
+    const lines = range.getClientRects();
+    return { glyphBottom: lines[lines.length - 1].bottom, columnsBottom: phrase.closest('.columns').getBoundingClientRect().bottom };
+  });
+  expect(result.glyphBottom).toBeLessThanOrEqual(result.columnsBottom);
+});

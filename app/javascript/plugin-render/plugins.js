@@ -2696,6 +2696,7 @@ function fitValue(minFontSize = 8, step = 1) {
     // Clear the variable-font weight applyStyles() writes when shrinking, so a
     // value that fits at full size on a later run is not stuck at a heavy wght.
     element.style.fontVariationSettings = '';
+    element.style.paddingBottom = '';
 
     const computed = window.getComputedStyle(element);
     let fontSize = parseFloat(computed.fontSize);
@@ -2791,7 +2792,14 @@ function fitValue(minFontSize = 8, step = 1) {
       applyStyles(fontSize);
     }
 
-    // fitValue adjusted
+    // Tails of y, g and p hang below the last line box; pad them in so a parent sized to the text does not cut them.
+    if (hasExplicitMaxHeight) {
+      const range = document.createRange();
+      range.selectNodeContents(element);
+      const lines = range.getClientRects();
+      const tail = lines.length ? lines[lines.length - 1].bottom - element.getBoundingClientRect().bottom : 0;
+      if (tail > 0) element.style.paddingBottom = `${Math.ceil(tail)}px`;
+    }
   });
 }
 
