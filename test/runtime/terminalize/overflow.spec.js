@@ -416,3 +416,29 @@ test('counts hidden items the same way for the counter label and the reported st
   expectStatsConsistent(state);
   expectNoUnexpectedErrors(browserSignals, state);
 });
+
+test('hides only the last items when a group heading is taller than the base label', async ({ page }) => {
+  const browserSignals = await openRuntimePage(page);
+  await mountFixture(page, {
+    html: `
+      <div class="columns runtime-overflow" data-overflow-cols="2" data-list-max-height="90">
+        <div class="column">
+          <span class="label label--large group-header" data-group-header="true">Monday</span>
+          ${itemMarkup(8)}
+        </div>
+      </div>
+    `,
+    css: `${overflowCss}
+      .runtime-overflow .group-header { flex: none; margin: 0; padding: 0; height: 16px; }
+      .runtime-overflow .group-header.label--large { height: 40px; }
+    `,
+  });
+  await retainAuthoredItemReferences(page);
+
+  await runTerminalize(page);
+  const { visibleIds } = await overflowSnapshot(page);
+
+  expect(visibleIds.length).toBeGreaterThan(2);
+  expect(visibleIds).toEqual(Array.from({ length: visibleIds.length }, (_, index) => `item-${index + 1}`));
+  expectNoUnexpectedErrors(browserSignals, await runtimeSignals(page));
+});

@@ -1192,7 +1192,8 @@ function simulateLayoutForColumnCount(columnsEl, columnCount, heightBudget) {
       if (needHeader) {
         // Duplicate header as a plain label element
         headerCloneNode = document.createElement('span');
-        headerCloneNode.className = 'label label--base group-header label--gray';
+        // The first placement commits the author's own header, so measure it at that size
+        headerCloneNode.className = placedHeadings.has(activeHeading) ? 'label label--base group-header label--gray' : activeHeading.className;
         headerCloneNode.setAttribute('data-duplicate-heading', 'true');
         headerCloneNode.textContent = activeHeading.textContent || '';
         if (!tryPlaceCloneInColumn(columnEl, headerCloneNode, heightBudget)) {
@@ -1410,7 +1411,7 @@ function simulateHarmoniousGroups(columnsEl, columnCount, heightBudget) {
       activeGroupIndex += 1;
       const colEl = stagingColumns[activeGroupIndex] || stagingColumns[stagingColumns.length - 1];
       const headerClone = document.createElement('span');
-      headerClone.className = 'label label--base group-header label--gray';
+      headerClone.className = realNode.className;
       headerClone.setAttribute('data-duplicate-heading', 'true');
       headerClone.textContent = realNode.textContent || '';
       // Place the ORIGINAL header in placements, but clone for staging measurement
