@@ -442,3 +442,49 @@ test('hides only the last items when a group heading is taller than the base lab
   expect(visibleIds).toEqual(Array.from({ length: visibleIds.length }, (_, index) => `item-${index + 1}`));
   expectNoUnexpectedErrors(browserSignals, await runtimeSignals(page));
 });
+
+for (const [layout, attribute, heading] of [
+  ['a fixed column count', 'data-overflow-cols="1"', ''],
+  ['one column per group', 'data-overflow-max-cols="1"', '<span class="label group-header" data-group-header="true">Monday</span>'],
+]) {
+  test(`hides every item after the first one that does not fit, even a shorter one, with ${layout}`, async ({ page }) => {
+    const browserSignals = await openRuntimePage(page);
+    await mountFixture(page, {
+      html: `
+        <div class="columns runtime-overflow" ${attribute} data-list-max-height="100">
+          <div class="column">${heading}${itemMarkup(5)}</div>
+        </div>
+      `,
+      css: `${overflowCss}
+        .runtime-overflow .group-header { flex: none; margin: 0; padding: 0; height: 10px; }
+        .runtime-overflow #item-3 { flex-basis: 60px; height: 60px; }
+      `,
+    });
+    await retainAuthoredItemReferences(page);
+
+    await runTerminalize(page);
+
+    expect((await overflowSnapshot(page)).visibleIds).toEqual(['item-1', 'item-2']);
+    expectNoUnexpectedErrors(browserSignals, await runtimeSignals(page));
+  });
+}
+
+test('still shows the other items when the first one is taller than the list', async ({ page }) => {
+  const browserSignals = await openRuntimePage(page);
+  await mountFixture(page, {
+    html: `
+      <div class="columns runtime-overflow" data-overflow-cols="1" data-list-max-height="100">
+        <div class="column">${itemMarkup(3)}</div>
+      </div>
+    `,
+    css: `${overflowCss}
+      .runtime-overflow #item-1 { flex-basis: 200px; height: 200px; }
+    `,
+  });
+  await retainAuthoredItemReferences(page);
+
+  await runTerminalize(page);
+
+  expect((await overflowSnapshot(page)).visibleIds).toEqual(['item-2', 'item-3']);
+  expectNoUnexpectedErrors(browserSignals, await runtimeSignals(page));
+});

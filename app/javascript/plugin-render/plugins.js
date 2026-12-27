@@ -1172,6 +1172,7 @@ function simulateLayoutForColumnCount(columnsEl, columnCount, heightBudget) {
 
   let currentColumnIndex = 0;
   let activeHeading = null;
+  let listIsFull = false;
 
   sourceBlocks.forEach((realNode) => {
     const isHeaderItem = realNode.classList.contains('label') && realNode.hasAttribute('data-group-header');
@@ -1180,6 +1181,12 @@ function simulateLayoutForColumnCount(columnsEl, columnCount, heightBudget) {
 
     if (isHeaderItem) {
       activeHeading = realNode;
+      return;
+    }
+
+    // A shorter item further down may still fit, but showing it would skip the ones before it
+    if (listIsFull) {
+      hiddenRealNodes.add(realNode);
       return;
     }
 
@@ -1234,6 +1241,7 @@ function simulateLayoutForColumnCount(columnsEl, columnCount, heightBudget) {
 
     if (!placed) {
       hiddenRealNodes.add(realNode);
+      listIsFull = placements.some((placement) => placement.type === 'item');
     }
   });
 
@@ -1399,6 +1407,7 @@ function simulateHarmoniousGroups(columnsEl, columnCount, heightBudget) {
   const placedHeaderInColumn = new Set();
 
   let violatedEarlyGroupFit = false;
+  let listIsFull = false;
 
   // Iterate once and place nodes strictly into their group's column
   let activeGroupIndex = -1;
@@ -1431,11 +1440,17 @@ function simulateHarmoniousGroups(columnsEl, columnCount, heightBudget) {
     if (groupIdx == null) return;
     const colEl = stagingColumns[groupIdx] || stagingColumns[stagingColumns.length - 1];
 
+    if (listIsFull) {
+      hiddenRealNodes.add(realNode);
+      return;
+    }
+
     const itemClone = deepCloneBlockForStaging(realNode);
     if (tryPlaceCloneInColumn(colEl, itemClone, heightBudget)) {
       placements.push({ realNode, columnIndex: groupIdx, cloneNode: itemClone, type: 'item' });
     } else {
       hiddenRealNodes.add(realNode);
+      listIsFull = placements.some((placement) => placement.type === 'item');
       if (groupIdx < columnCount - 1) {
         // Any early group item that does not fit makes this plan invalid for harmonious layout
         violatedEarlyGroupFit = true;
