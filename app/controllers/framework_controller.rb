@@ -780,7 +780,7 @@ class FrameworkController < Framework.parent_controller_class
         url: relative,
         public_url: "#{base}#{relative}",
         size: exists ? File.size(file[:path]) : nil,
-        sha256: exists ? Digest::SHA256.file(file[:path]).hexdigest : nil,
+        sha256: exists ? Framework::Releases.sha256(file[:path]) : nil,
         exists: exists
       }
     end

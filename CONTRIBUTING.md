@@ -121,7 +121,7 @@ files and fails on drift, an em-dashes job that greps the tracked tree for the b
 glyph, and the Ruby suite. Run `bundle exec rspec`, `bundle exec rubocop`, and
 `bin/check-em-dashes` before pushing.
 
-The Ruby suite runs as five shards behind one required check named `RSpec`, so a red
+The Ruby suite runs as three shards behind one required check named `RSpec`, so a red
 shard fails the pull request.
 
 A processed-bundle job builds what a release publishes as `plugins.css`: the compiled

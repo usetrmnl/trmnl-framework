@@ -45,19 +45,11 @@ RSpec.describe 'Framework docs routing', type: :request do
     end
   end
 
-  # The exhaustive page sweep is the longest thing in CI: every page costs the same
-  # 2.1 seconds on a runner, and there are seventy of them. The halves carry a
-  # page_sweep tag so .github/workflows/ci.yml can give each one its own runner. The
-  # cut is by position in the page list and means nothing else; a shard that excludes
-  # the tag still runs every example in this file that is not part of the sweep.
-  current_pages.each_slice((current_pages.size + 1) / 2).with_index(1) do |pages, half|
-    describe "component pages for the current version (#{current_version}), half #{half}",
-             page_sweep: half.to_s do
-      pages.each do |page|
-        it "serves /framework/docs/#{current_version}/#{page}" do
-          get "/framework/docs/#{current_version}/#{page}"
-          expect(response).to have_http_status(:ok)
-        end
+  describe "component pages for the current version (#{current_version})" do
+    current_pages.each do |page|
+      it "serves /framework/docs/#{current_version}/#{page}" do
+        get "/framework/docs/#{current_version}/#{page}"
+        expect(response).to have_http_status(:ok)
       end
     end
   end
