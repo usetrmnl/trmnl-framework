@@ -4059,7 +4059,7 @@ async function terminalize() {
       }
     }
     try { forceScreenLayoutRecalculation(); } catch (_) {}
-    window.TRMNL_PLUGINS_READY = true;
+    if (!scheduler.pending) window.TRMNL_PLUGINS_READY = true;
   }
 }
 
@@ -4087,6 +4087,8 @@ function scheduleTerminalize() {
   }
   if (scheduler.pending) return;
   scheduler.pending = true;
+  // The pass starts two frames from now; a host that captured before then would miss it.
+  window.TRMNL_PLUGINS_READY = false;
   if (scheduler.rafId1) cancelAnimationFrame(scheduler.rafId1);
   if (scheduler.rafId2) cancelAnimationFrame(scheduler.rafId2);
   scheduler.rafId1 = requestAnimationFrame(() => {

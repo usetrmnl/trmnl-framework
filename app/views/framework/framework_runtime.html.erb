@@ -134,7 +134,7 @@
         <%= framework_heading(4, 'Ready Signals') %>
         <ul class="<%= framework_section_description_classes %> list-disc pl-6 space-y-2">
           <li>
-            <code class="<%= framework_section_code_classes %>">window.TRMNL_PLUGINS_READY</code>: <code class="<%= framework_section_code_classes %>">false</code> while a pass runs and <code class="<%= framework_section_code_classes %>">true</code> once it settles. A screenshot service waits for <code class="<%= framework_section_code_classes %>">true</code> before it captures.
+            <code class="<%= framework_section_code_classes %>">window.TRMNL_PLUGINS_READY</code>: <code class="<%= framework_section_code_classes %>">false</code> while a pass is scheduled or running and <code class="<%= framework_section_code_classes %>">true</code> once it settles. A screenshot service waits for <code class="<%= framework_section_code_classes %>">true</code> before it captures.
           </li>
           <li>
             <code class="<%= framework_section_code_classes %>">window.frameworkReady</code>: <code class="<%= framework_section_code_classes %>">false</code> until <code class="<%= framework_section_code_classes %>">markFrameworkReady()</code> runs.
