@@ -33,7 +33,7 @@ export async function openDocsPage(page, path) {
   await routeProcessedAssets(page);
   await page.goto(path);
 
-  // The eager path renders every example iframe at once, and on 2-core CI
+  // The eager path renders every example iframe at once, and on CI
   // runners a ten-example page needs more than the 5s poll default.
   await expect.poll(() => page.evaluate(() => {
     const wrappers = Array.from(document.querySelectorAll('.trmnl-example'));

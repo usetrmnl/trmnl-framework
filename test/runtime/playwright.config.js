@@ -15,7 +15,7 @@ export default defineConfig({
   workers: 1,
   retries: 0,
   forbidOnly: Boolean(process.env.CI),
-  // A 2-core CI runner fans picker changes across ten example iframes at a
+  // A CI runner fans picker changes across ten example iframes at a
   // fraction of local speed, so CI gets triple the local budgets.
   timeout: process.env.CI ? 90_000 : 30_000,
   outputDir: '../../tmp/playwright/runtime-results',
@@ -31,7 +31,8 @@ export default defineConfig({
     locale: 'en-US',
     timezoneId: 'UTC',
     reducedMotion: 'reduce',
-    trace: 'retain-on-failure',
+    // DOM snapshots copy the multi-megabyte bundle on every test and make a run half as long again. Pass --trace on for them.
+    trace: { mode: 'retain-on-failure', snapshots: false },
     screenshot: 'only-on-failure',
   },
   webServer: {
