@@ -169,7 +169,7 @@ jobs:
           key: framework-releases-${{ hashFiles('tmp/framework-releases-index.json') }}
           restore-keys: framework-releases-
       - run: bundle exec rake framework:releases:fetch
-      - run: bundle exec rspec ${{ matrix.args }}
+      - run: bundle exec rspec --profile 10 ${{ matrix.args }}
 
   # The single check name branch protection points at. It is green only when every
   # shard is, so the shard count can change without touching a ruleset.

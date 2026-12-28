@@ -19,6 +19,8 @@ RSpec.describe 'Framework inverse palette' do
     end
   end
 
+  before(:all) { @framework = compile("@use 'framework/index';") }
+
   it 'derives every grayscale counterpoint from reversible ordered ramps' do
     css, stderr, status = compile(<<~'SCSS')
       @use 'sass:map';
@@ -46,9 +48,7 @@ RSpec.describe 'Framework inverse palette' do
   end
 
   it 'emits theme-gated light restores for every dark-screen inverse paint branch' do
-    css, stderr, status = compile(<<~SCSS)
-      @use 'framework/index';
-    SCSS
+    css, stderr, status = @framework
 
     expect(status).to be_success, stderr
 
@@ -82,9 +82,7 @@ RSpec.describe 'Framework inverse palette' do
   # rails that flipped a hue ink onto its canvas (black-and-yellow's yellow ink
   # landed dark on its black inverse ground).
   it 'theme-gates every light-screen inverse paint arm' do
-    css, stderr, status = compile(<<~SCSS)
-      @use 'framework/index';
-    SCSS
+    css, stderr, status = @framework
 
     expect(status).to be_success, stderr
 
@@ -112,9 +110,7 @@ RSpec.describe 'Framework inverse palette' do
   # inverted screen, which is how palette 7a's progress bar (findings H25, H26)
   # painted PNG tiles that never inverted.
   it 'leaves no palette-specific paint outside the inverting slot rails' do
-    css, stderr, status = compile(<<~SCSS)
-      @use 'framework/index';
-    SCSS
+    css, stderr, status = @framework
 
     expect(status).to be_success, stderr
 
