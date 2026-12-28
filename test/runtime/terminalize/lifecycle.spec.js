@@ -101,6 +101,46 @@ test('keeps readiness false until deferred pixel-perfect work finishes', async (
   expectNoUnexpectedErrors(browserSignals, state);
 });
 
+test('drops readiness as soon as a pass is scheduled', async ({ page }) => {
+  const browserSignals = await openRuntimePage(page);
+  await mountFixture(page);
+  await runTerminalize(page);
+
+  const ready = await page.evaluate(() => {
+    window.__TRMNL_FRAMEWORK_PARENT_TERMINALIZE__ = true;
+    window.frameworkReady = true;
+    window.executeTerminalize();
+    return window.TRMNL_PLUGINS_READY;
+  });
+  expect(ready).toBe(false);
+  await expectRuntimeIdle(page);
+  expectNoUnexpectedErrors(browserSignals, await runtimeSignals(page));
+});
+
+test('keeps readiness false when a rerun is requested as a pass ends', async ({ page }) => {
+  const browserSignals = await openRuntimePage(page);
+  await mountFixture(page);
+  await runTerminalize(page);
+
+  const ready = await page.evaluate(async () => {
+    const scheduler = window.__terminalizeScheduler;
+    let inFlight = null;
+    // Marks the scheduler dirty after its loop has read the flag for the last time.
+    Object.defineProperty(scheduler, 'inFlight', {
+      configurable: true,
+      get: () => inFlight,
+      set: (run) => { inFlight = run; if (run) run.then(() => { scheduler.dirty = true; }); },
+    });
+    await window.terminalize();
+    delete scheduler.inFlight;
+    scheduler.inFlight = null;
+    return { ready: window.TRMNL_PLUGINS_READY, pending: scheduler.pending };
+  });
+  expect(ready).toEqual({ ready: false, pending: true });
+  await expectRuntimeIdle(page);
+  expectNoUnexpectedErrors(browserSignals, await runtimeSignals(page));
+});
+
 test('records an engine failure and continues through later engines', async ({ page }) => {
   const browserSignals = await openRuntimePage(page);
   await mountFixture(page, {
