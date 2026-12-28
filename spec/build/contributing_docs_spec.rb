@@ -43,6 +43,7 @@ RSpec.describe 'CONTRIBUTING' do
     'rspec-shard' => /shards/i,
     'rspec' => /Ruby suite/i,
     'processed-bundle' => /processed[- ]bundle/i,
+    'playwright-runtime-shard' => /runtime suite/i,
     'playwright-runtime' => /runtime suite/i,
     'playwright-visual' => /visual suite/i,
     'playwright-release' => /release suite/i

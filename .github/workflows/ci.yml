@@ -201,15 +201,26 @@ jobs:
   # geometry it measures carries across platforms because every face is self-hosted
   # from public/fonts and the fixtures naming Arial fall back to fonts-liberation,
   # which playwright install --with-deps brings in with Arial-compatible metrics.
-  # Add "Playwright runtime" to the required checks on main.
-  playwright-runtime:
-    name: Playwright runtime
+  #
+  # Two runners rather than two workers on one: a docs page loads ten or more example
+  # iframes at once and misses its time limits when another test shares the machine. The
+  # second shard takes every folder the first does not name, so a new spec needs no edit.
+  playwright-runtime-shard:
+    name: Playwright runtime shard (${{ matrix.shard }})
     runs-on: ubuntu-latest
     # Skipped while the repo is private: browser jobs run only where Actions
     # minutes are free. The gate opens itself the moment the repo goes public.
     # The Release workflow runs its own browser gate on every tag regardless, so a
     # published version is never one no browser ever loaded.
     if: ${{ !github.event.repository.private }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - shard: framework
+            files: runtime/framework/
+          - shard: everything else
+            files: runtime/(?!framework/)
     steps:
       - uses: actions/checkout@v4
       - uses: ruby/setup-ruby@v1
@@ -229,13 +240,26 @@ jobs:
           path: server/storage/framework_releases
           key: framework-releases-${{ hashFiles('tmp/framework-releases-index.json') }}
       - run: bundle exec rake framework:releases:fetch
-      - run: npm run test:runtime
+      - run: npm run test:runtime -- '${{ matrix.files }}'
       - uses: actions/upload-artifact@v4
         if: failure()
         with:
-          name: playwright-runtime-results
+          name: playwright-runtime-results (${{ matrix.shard }})
           path: tmp/playwright/runtime-results
           retention-days: 7
+
+  # Add "Playwright runtime" to the required checks on main. It is green only when both
+  # shards are.
+  playwright-runtime:
+    name: Playwright runtime
+    runs-on: ubuntu-latest
+    needs: playwright-runtime-shard
+    if: ${{ always() && !github.event.repository.private }}
+    steps:
+      - name: Require every shard to pass
+        run: |
+          echo "shards: ${{ needs.playwright-runtime-shard.result }}"
+          [ "${{ needs.playwright-runtime-shard.result }}" = "success" ]
 
   # The 46 committed Linux PNGs under test/visual/__screenshots__/linux/ are what a
   # ubuntu-latest runner compares against. Darwin baselines stay for local macOS
