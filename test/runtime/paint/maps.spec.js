@@ -1,6 +1,7 @@
 import { expect, test } from '@playwright/test';
 import {
   expectNoUnexpectedErrors,
+  expectRuntimeIdle,
   mountFixture,
   openRuntimePage,
   runtimeSignals,
@@ -494,7 +495,7 @@ test('attaches, fits, readies and settles maps, and rebuilds watched maps on a s
   const signals = await runtimeSignals(page);
   expect(signals.lastStats.stepNames).toContain('Wait for maps');
   expect(signals.ready).toBe(true);
-  await page.evaluate(() => { window.__TRMNL_STUCK_MAP__.remove(); delete window.__TRMNL_MAPS_SETTLE_MS__; });
+  await page.evaluate(() => { window.__TRMNL_STUCK_MAP__.remove(); });
 
   // watch(): rebuild on a screen class change, remove on stop.
   await page.evaluate(() => {
@@ -515,7 +516,8 @@ test('attaches, fits, readies and settles maps, and rebuilds watched maps on a s
   // refresh(): every watched map is built again and settled, and no pass
   // re-runs (the rebuilt map's attach() does not re-arm terminalize, where a
   // late attach() on a READY page does).
-  await page.waitForFunction(() => window.TRMNL_PLUGINS_READY === true);
+  // READY stays true until a scheduled pass starts, two frames after the rebuild.
+  await expectRuntimeIdle(page);
   const refreshed = await page.evaluate(async () => {
     const passes = window.__TRMNL_TEST_SIGNALS__.stats.length;
     const result = await window.TRMNLMaps.refresh({ maxWaitMs: 30 });
