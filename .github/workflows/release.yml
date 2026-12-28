@@ -167,6 +167,7 @@ jobs:
         with:
           path: server/storage/framework_releases
           key: framework-releases-${{ hashFiles('tmp/framework-releases-index.json') }}
+          restore-keys: framework-releases-
       - run: bundle exec rake framework:releases:fetch
       - run: npm run test:runtime:processed
       - uses: actions/upload-artifact@v4
