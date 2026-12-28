@@ -138,14 +138,8 @@ jobs:
   # setup job and making every shard wait for the artifact.
   #
   # Membership is exhaustive by construction, so a new spec file lands in exactly one
-  # shard with no edit here: two shards split spec/assets, two take the halves of the
-  # docs page sweep, and the last takes everything outside spec/assets that the sweep
-  # did not claim.
-  #
-  # The split is balanced from measured runner timings, not from local ones: a docs
-  # page render costs 2.1s on a runner against 0.2s on a developer machine, which is
-  # why seventy pages need two shards to themselves. Re-measure before moving a
-  # boundary.
+  # shard with no edit here: two shards split spec/assets, and the last takes everything
+  # outside it. Balance them from runner timings, not local ones.
   rspec-shard:
     name: RSpec shard (${{ matrix.shard }})
     runs-on: ubuntu-latest
@@ -158,12 +152,8 @@ jobs:
             args: spec/assets/stylesheets/framework_cascade_weight_spec.rb spec/assets/stylesheets/framework_responsive_variants_spec.rb
           - shard: rest of assets
             args: spec/assets --exclude-pattern "**/framework_{cascade_weight,responsive_variants}_spec.rb"
-          - shard: docs page sweep 1
-            args: spec/requests/framework_docs_spec.rb --tag page_sweep:1
-          - shard: docs page sweep 2
-            args: spec/requests/framework_docs_spec.rb --tag page_sweep:2
           - shard: docs, helpers, lib and requests
-            args: --exclude-pattern "assets/**/*_spec.rb" --tag '~page_sweep'
+            args: --exclude-pattern "assets/**/*_spec.rb"
     steps:
       - uses: actions/checkout@v4
       - uses: ruby/setup-ruby@v1
