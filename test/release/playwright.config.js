@@ -13,8 +13,9 @@ const baseURL = `http://127.0.0.1:${port}`;
 export default defineConfig({
   testDir: '.',
   testMatch: '**/*.spec.js',
-  fullyParallel: false,
-  workers: 1,
+  fullyParallel: true,
+  // One browser keeps about two of a CI runner's four cores busy.
+  workers: 2,
   retries: 0,
   forbidOnly: Boolean(process.env.CI),
   timeout: process.env.CI ? 90_000 : 30_000,
