@@ -11,12 +11,22 @@ module Framework
 
     DEFAULT_URL = "https://trmnl-framework-releases.nyc3.digitaloceanspaces.com"
     INDEX = "index.json"
+    CHECKSUMS = Concurrent::Map.new
+    private_constant :CHECKSUMS
 
     def self.url = Rails.application.config.trmnl_framework.releases_url.presence || DEFAULT_URL
 
     # Downloads every indexed file missing under the mirror and returns the keys it fetched.
     def self.fetch(into: Framework.releases_root.join("public"))
       JSON.parse(get("#{url}/#{INDEX}").tap(&:value).body).reject { |key| into.join(key).file? }.each { |key| download(key, into.join(key)) }
+    end
+
+    # The archive is about 1 GB, so each file is hashed again only when it changes on disk. The cache keeps
+    # the result across deploys, which is why the key holds the real path and not a release symlink.
+    def self.sha256(path)
+      stat = File.stat(path)
+      key = ["framework/sha256", File.realpath(path), stat.mtime.to_f, stat.size]
+      CHECKSUMS.compute_if_absent(key) { Rails.cache.fetch(key) { Digest::SHA256.file(path).hexdigest } }
     end
 
     # identity, or Net::HTTP inflates a .gz sibling on the way down and the mirror serves text as gzip.
