@@ -1172,6 +1172,7 @@ function simulateLayoutForColumnCount(columnsEl, columnCount, heightBudget) {
 
   let currentColumnIndex = 0;
   let activeHeading = null;
+  let listIsFull = false;
 
   sourceBlocks.forEach((realNode) => {
     const isHeaderItem = realNode.classList.contains('label') && realNode.hasAttribute('data-group-header');
@@ -1180,6 +1181,12 @@ function simulateLayoutForColumnCount(columnsEl, columnCount, heightBudget) {
 
     if (isHeaderItem) {
       activeHeading = realNode;
+      return;
+    }
+
+    // A shorter item further down may still fit, but showing it would skip the ones before it
+    if (listIsFull) {
+      hiddenRealNodes.add(realNode);
       return;
     }
 
@@ -1234,6 +1241,7 @@ function simulateLayoutForColumnCount(columnsEl, columnCount, heightBudget) {
 
     if (!placed) {
       hiddenRealNodes.add(realNode);
+      listIsFull = placements.some((placement) => placement.type === 'item');
     }
   });
 
@@ -1399,6 +1407,7 @@ function simulateHarmoniousGroups(columnsEl, columnCount, heightBudget) {
   const placedHeaderInColumn = new Set();
 
   let violatedEarlyGroupFit = false;
+  let listIsFull = false;
 
   // Iterate once and place nodes strictly into their group's column
   let activeGroupIndex = -1;
@@ -1431,11 +1440,17 @@ function simulateHarmoniousGroups(columnsEl, columnCount, heightBudget) {
     if (groupIdx == null) return;
     const colEl = stagingColumns[groupIdx] || stagingColumns[stagingColumns.length - 1];
 
+    if (listIsFull) {
+      hiddenRealNodes.add(realNode);
+      return;
+    }
+
     const itemClone = deepCloneBlockForStaging(realNode);
     if (tryPlaceCloneInColumn(colEl, itemClone, heightBudget)) {
       placements.push({ realNode, columnIndex: groupIdx, cloneNode: itemClone, type: 'item' });
     } else {
       hiddenRealNodes.add(realNode);
+      listIsFull = placements.some((placement) => placement.type === 'item');
       if (groupIdx < columnCount - 1) {
         // Any early group item that does not fit makes this plan invalid for harmonious layout
         violatedEarlyGroupFit = true;
@@ -4044,7 +4059,7 @@ async function terminalize() {
       }
     }
     try { forceScreenLayoutRecalculation(); } catch (_) {}
-    window.TRMNL_PLUGINS_READY = true;
+    if (!scheduler.pending) window.TRMNL_PLUGINS_READY = true;
   }
 }
 
@@ -4072,6 +4087,8 @@ function scheduleTerminalize() {
   }
   if (scheduler.pending) return;
   scheduler.pending = true;
+  // The pass starts two frames from now; a host that captured before then would miss it.
+  window.TRMNL_PLUGINS_READY = false;
   if (scheduler.rafId1) cancelAnimationFrame(scheduler.rafId1);
   if (scheduler.rafId2) cancelAnimationFrame(scheduler.rafId2);
   scheduler.rafId1 = requestAnimationFrame(() => {
@@ -7218,6 +7235,6 @@ window.markFrameworkReady = markFrameworkReady;
 // the minified bundle), so every published /js/<ver>/plugins.js reports its own
 // version and a pinned or cached file is identifiable. A working checkout ships
 // 'source': read window.__TRMNL_BUILD__ when an edit does not show up.
-window.__TRMNL_BUILD__ = 'plugins.js v3.4.9';
+window.__TRMNL_BUILD__ = 'plugins.js v3.4.10';
 debugLog('[TRMNL] Build:', window.__TRMNL_BUILD__);
 })();
