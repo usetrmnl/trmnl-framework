@@ -438,6 +438,21 @@ RSpec.describe Framework::ReleaseTask do
       end
     end
 
+    it 'publishes a stylesheet and its compressed siblings for each kind of screen' do
+      with_published_release do |root, _commands|
+        published = root.join('public', 'css', version, 'screens').glob('*').map { |file| file.basename.to_s }
+        expected = Framework::ScreenStylesheets.names.product(['', '.gz', '.br']).map { |name, suffix| "#{name}.min.css#{suffix}" }
+        expect(published).to match_array(expected)
+      end
+    end
+
+    it 'cuts each screen stylesheet from the processed bundle' do
+      with_published_release do |root, commands|
+        sources = commands.select { |command| command.include?('screen_stylesheet') }.map { |command| command[5] }
+        expect(sources).to all(eq(root.join('public', 'css', version, 'plugins.min.css').to_s))
+      end
+    end
+
     it 'publishes the stamped readable runtime as plugins.js' do
       with_published_release do |root, _commands|
         expect(root.join('public', 'js', version, 'plugins.js').read).to eq(readable_js)

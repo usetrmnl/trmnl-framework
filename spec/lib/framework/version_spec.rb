@@ -113,6 +113,40 @@ RSpec.describe Framework::Version do
     end
   end
 
+  describe '#screen_css_url' do
+    subject(:url) { version.screen_css_url(screen_classes) }
+
+    let(:screen_classes) { %w[screen screen--md screen--1bit] }
+    let(:path) { "css/#{number}/screens/md-1bit.min.css" }
+
+    before { allow(Framework).to receive(:released_file).with(path).and_return(released_file) }
+
+    context 'with a version that publishes the cut' do
+      let(:released_file) { Pathname.new(path) }
+
+      it 'points at the stylesheet for that screen' do
+        expect(url).to end_with("/#{path}")
+      end
+    end
+
+    context 'with a version released before the cuts' do
+      let(:released_file) { nil }
+
+      it 'falls back to the full stylesheet' do
+        expect(url).to eq(version.css_url)
+      end
+    end
+
+    context 'with a screen no cut covers' do
+      let(:screen_classes) { %w[screen screen--md screen--1bit screen--dark-mode] }
+      let(:released_file) { Pathname.new(path) }
+
+      it 'falls back to the full stylesheet' do
+        expect(url).to eq(version.css_url)
+      end
+    end
+  end
+
   describe '#js_url' do
     it 'points at the version-scoped plugins script' do
       expect(version.js_url).to end_with("/js/#{number}/plugins.min.js")

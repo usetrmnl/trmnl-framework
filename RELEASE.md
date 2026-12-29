@@ -29,6 +29,9 @@ Under `public/css/<version>/` and `public/js/<version>/`:
 - `plugins.min.css` and `plugins.min.js`: the processed bundles production serves. The
   CSS is minified with private framework variables renamed and duplicate rule bodies
   folded; the JS is minified with the same stamp.
+- `screens/<size>-<depth>.min.css`: `plugins.min.css` without the rules other screens use,
+  for the three screens that make up most renders. `Framework::Version#screen_css_url`
+  picks one, or the full bundle when none fits.
 - `themes/<id>-theme.css` and `framework/responsive_test.css`: copied unprocessed, so
   theme and harness source stays readable.
 - A `.gz` and a `.br` sibling for every one of those files, both written from Ruby at
