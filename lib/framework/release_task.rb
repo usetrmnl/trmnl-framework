@@ -183,6 +183,7 @@ module Framework
 
       process_stylesheet(css_file, css_version_dir.join('plugins.min.css'))
       compress_siblings(css_version_dir.join('plugins.min.css'))
+      publish_screen_stylesheets(css_version_dir)
       copy_theme_stylesheets(css_version_dir)
       copy_responsive_test_stylesheet(css_version_dir)
     end
@@ -394,6 +395,19 @@ module Framework
       raise "CSS processing failed for #{css_file}" unless $CHILD_STATUS.success?
 
       logger.info { "Processed CSS to #{css_dest}" }
+    end
+
+    def publish_screen_stylesheets(css_version_dir)
+      Framework::ScreenStylesheets.names.each do |name|
+        css_dest = css_version_dir.join(Framework::ScreenStylesheets.path(name))
+        FileUtils.mkdir_p(css_dest.dirname)
+        system('npm', 'run', '--silent', 'screen_stylesheet', '--', css_version_dir.join('plugins.min.css').to_s,
+               '--without', Framework::ScreenStylesheets.excluded_classes(name).join(','), '--output', css_dest.to_s, chdir: root_dir.to_s)
+        raise "Screen stylesheet #{name} failed" unless $CHILD_STATUS.success?
+
+        logger.info { "Cut #{name} screen CSS to #{css_dest}" }
+        compress_siblings(css_dest)
+      end
     end
 
     # Both published runtimes carry a build marker rewritten to this version, so a pinned

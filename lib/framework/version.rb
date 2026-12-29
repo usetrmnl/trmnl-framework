@@ -83,6 +83,16 @@ module Framework
       "#{asset_host}/css/#{@number}/plugins.min.css"
     end
 
+    # The smallest published stylesheet with every rule these screen classes can match. Pass the classes
+    # of every screen in the document, nested ones included.
+    def screen_css_url(screen_classes)
+      name = ScreenStylesheets.name_for(screen_classes)
+      return css_url if name.nil? || self.class.development_mode?
+
+      path = "css/#{@number}/#{ScreenStylesheets.path(name)}"
+      Framework.released_file(path) ? "#{asset_host}/#{path}" : css_url
+    end
+
     def js_url
       return self.class.development_asset_url("plugins.js") if self.class.development_mode?
 

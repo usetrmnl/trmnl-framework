@@ -14,8 +14,9 @@
   },
   "scripts": {
     "process_stylesheets": "node lib/procss/procss.cjs",
+    "screen_stylesheet": "node lib/procss/screencss.cjs",
     "process_scripts": "node lib/projs/projs.cjs",
-    "test:stylesheets": "node --test lib/procss/procss.test.cjs lib/procss/mergerules.test.cjs",
+    "test:stylesheets": "node --test lib/procss/procss.test.cjs lib/procss/mergerules.test.cjs lib/procss/screencss.test.cjs",
     "test:scripts": "node --test lib/projs/projs.test.cjs",
     "test:rulediff": "node --test lib/rulediff/rulediff.test.cjs",
     "test:runtime": "playwright test --config test/runtime/playwright.config.js",
@@ -36,6 +37,7 @@
     "cssnano-preset-advanced": "^7.0.11",
     "postcss": "^8.5.8",
     "postcss-rename": "^0.8.0",
+    "postcss-selector-parser": "^7.1.4",
     "postcss-value-parser": "^4.2.0",
     "terser": "^5.46.1"
   }
