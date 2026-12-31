@@ -63,7 +63,7 @@ $devices: (
     ),
     'amazon_kindle_paperwhite_6th_gen': (
         'screen-w': 800px,
-        'screen-h': 592px,
+        'screen-h': 600px,
         'pixel-ratio': 1.28,
         'dither-pixel-ratio': 1.0,
         'ui-scale': 1.0,
@@ -89,7 +89,7 @@ $devices: (
         'pixel-ratio': 1.5,
         'dither-pixel-ratio': 2.0,
         'ui-scale': 1.0,
-        'color-depth': 4,
+        'color-depth': 2,
         'density-tier': '2x',
         'gap-scale': 1.0,
         'size': 'md'
@@ -133,7 +133,7 @@ $devices: (
         'pixel-ratio': 1.0,
         'dither-pixel-ratio': 1.0,
         'ui-scale': 1.0,
-        'color-depth': 1,
+        'color-depth': 4,
         'density-tier': '1x',
         'gap-scale': 1.0,
         'size': 'md'
@@ -243,7 +243,7 @@ $devices: (
         'pixel-ratio': 2.4,
         'dither-pixel-ratio': 2.0,
         'ui-scale': 1.0,
-        'color-depth': 24,
+        'color-depth': 8,
         'density-tier': '2x',
         'gap-scale': 1.0,
         'size': 'md'
@@ -272,7 +272,7 @@ $devices: (
     ),
     'kobo_glo': (
         'screen-w': 788px,
-        'screen-h': 591px,
+        'screen-h': 583px,
         'pixel-ratio': 1.2995,
         'dither-pixel-ratio': 1.0,
         'ui-scale': 1.0,
@@ -331,7 +331,7 @@ $devices: (
         'pixel-ratio': 1.1996,
         'dither-pixel-ratio': 1.0,
         'ui-scale': 1.0,
-        'color-depth': 4,
+        'color-depth': 2,
         'density-tier': '1x',
         'gap-scale': 1.0,
         'size': 'lg'
@@ -419,7 +419,7 @@ $devices: (
         'pixel-ratio': 0.9846,
         'dither-pixel-ratio': 1.0,
         'ui-scale': 1.0,
-        'color-depth': 4,
+        'color-depth': 2,
         'density-tier': '1x',
         'gap-scale': 1.0,
         'size': 'lg'
@@ -463,7 +463,7 @@ $devices: (
         'pixel-ratio': 1.5385,
         'dither-pixel-ratio': 2.0,
         'ui-scale': 1.0,
-        'color-depth': 1,
+        'color-depth': 4,
         'density-tier': '2x',
         'gap-scale': 1.0,
         'size': 'lg'
@@ -531,6 +531,149 @@ $devices: (
         'ui-scale': 1.0,
         'color-depth': 1,
         'density-tier': '2x',
+        'gap-scale': 1.0,
+        'size': 'md'
+    ),
+    'tcl_nxtpaper_14': (
+        'screen-w': 1040px,
+        'screen-h': 693px,
+        'pixel-ratio': 2.3077,
+        'dither-pixel-ratio': 2.0,
+        'ui-scale': 1.0,
+        'color-depth': 24,
+        'density-tier': '2x',
+        'gap-scale': 1.0,
+        'size': 'lg'
+    ),
+    'kobo_libra_color': (
+        'screen-w': 800px,
+        'screen-h': 602px,
+        'pixel-ratio': 2.1,
+        'dither-pixel-ratio': 2.0,
+        'ui-scale': 1.0,
+        'color-depth': 12,
+        'density-tier': '2x',
+        'gap-scale': 1.0,
+        'size': 'md'
+    ),
+    'xteink_x3': (
+        'screen-w': 800px,
+        'screen-h': 533px,
+        'pixel-ratio': 0.99,
+        'dither-pixel-ratio': 1.0,
+        'ui-scale': 1.0,
+        'color-depth': 2,
+        'density-tier': '1x',
+        'gap-scale': 1.0,
+        'size': 'md'
+    ),
+    'seeed_sticky': (
+        'screen-w': 800px,
+        'screen-h': 480px,
+        'pixel-ratio': 1.0,
+        'dither-pixel-ratio': 1.0,
+        'ui-scale': 1.0,
+        'color-depth': 2,
+        'density-tier': '1x',
+        'gap-scale': 1.0,
+        'size': 'md'
+    ),
+    'onyx_boox_go_10_3_lumi': (
+        'screen-w': 992px,
+        'screen-h': 744px,
+        'pixel-ratio': 2.5,
+        'dither-pixel-ratio': 2.0,
+        'ui-scale': 1.0,
+        'color-depth': 8,
+        'density-tier': '2x',
+        'gap-scale': 1.0,
+        'size': 'lg'
+    ),
+    'kobo_clara_2e': (
+        'screen-w': 800px,
+        'screen-h': 1081px,
+        'pixel-ratio': 1.34,
+        'dither-pixel-ratio': 1.0,
+        'ui-scale': 1.0,
+        'color-depth': 4,
+        'density-tier': '1x',
+        'gap-scale': 1.0,
+        'size': 'md'
+    ),
+    'joan_13': (
+        'screen-w': 1040px,
+        'screen-h': 780px,
+        'pixel-ratio': 1.5385,
+        'dither-pixel-ratio': 2.0,
+        'ui-scale': 1.0,
+        'color-depth': 4,
+        'density-tier': '2x',
+        'gap-scale': 1.0,
+        'size': 'lg'
+    ),
+    'joan_6': (
+        'screen-w': 1040px,
+        'screen-h': 770px,
+        'pixel-ratio': 0.9846,
+        'dither-pixel-ratio': 1.0,
+        'ui-scale': 1.0,
+        'color-depth': 4,
+        'density-tier': '1x',
+        'gap-scale': 1.0,
+        'size': 'lg'
+    ),
+    'joan_6_pro': (
+        'screen-w': 1040px,
+        'screen-h': 780px,
+        'pixel-ratio': 0.7692,
+        'dither-pixel-ratio': 1.0,
+        'ui-scale': 1.0,
+        'color-depth': 4,
+        'density-tier': '1x',
+        'gap-scale': 1.0,
+        'size': 'lg'
+    ),
+    'inky_impression_4_0': (
+        'screen-w': 600px,
+        'screen-h': 400px,
+        'pixel-ratio': 1.0,
+        'dither-pixel-ratio': 1.0,
+        'ui-scale': 1.0,
+        'color-depth': 1,
+        'density-tier': '1x',
+        'gap-scale': 1.0,
+        'size': 'md'
+    ),
+    'tv': (
+        'screen-w': 1040px,
+        'screen-h': 585px,
+        'pixel-ratio': 1.8462,
+        'dither-pixel-ratio': 2.0,
+        'ui-scale': 1.0,
+        'color-depth': 24,
+        'density-tier': '2x',
+        'gap-scale': 1.0,
+        'size': 'lg'
+    ),
+    'zectrix_note4': (
+        'screen-w': 400px,
+        'screen-h': 300px,
+        'pixel-ratio': 1.0,
+        'dither-pixel-ratio': 1.0,
+        'ui-scale': 1.0,
+        'color-depth': 1,
+        'density-tier': '1x',
+        'gap-scale': 1.0,
+        'size': 'md'
+    ),
+    'zectrix_note4c': (
+        'screen-w': 400px,
+        'screen-h': 300px,
+        'pixel-ratio': 1.0,
+        'dither-pixel-ratio': 1.0,
+        'ui-scale': 1.0,
+        'color-depth': 1,
+        'density-tier': '1x',
         'gap-scale': 1.0,
         'size': 'md'
     ),
