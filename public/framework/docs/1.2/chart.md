@@ -289,7 +289,7 @@ $128AOV
           lineWidth: 4,
           color: "#000000",
           name: formattedData[0].name,
-          zIndex: 2 // Higher zIndex brings this series to front
+          zIndex: 2  // Higher zIndex brings this series to front
         }, {
           data: formattedData[1].data,
           lineWidth: 5,
@@ -344,7 +344,7 @@ $128AOV
   </div>
 
   <div class="title_bar">
-    <img class="image" src="https://trmnl.com/images/plugins/trmnl--render.svg" alt="Plugin icon">
+    <img class="image" src="https://trmnl.com/images/plugins/trmnl--render.svg"  alt="Plugin icon">
     <span class="title">Charts</span>
     <span class="instance">Multi-Series Line Chart</span>
   </div>
@@ -477,7 +477,7 @@ $14,930Operations
             states: {
               hover: { enabled: false }
             },
-            pointPadding: 0.05, // Reduced padding for more bars
+            pointPadding: 0.05,  // Reduced padding for more bars
             groupPadding: 0.1,
             borderWidth: 0
           }
@@ -487,7 +487,7 @@ $14,930Operations
           data: formattedBarData[0].data,
           color: "#000000",
           name: formattedBarData[0].name,
-          zIndex: 4 // Highest zIndex to keep this in front
+          zIndex: 4  // Highest zIndex to keep this in front
         }, {
           data: formattedBarData[1].data,
           name: formattedBarData[1].name,

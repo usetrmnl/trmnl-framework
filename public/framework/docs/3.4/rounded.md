@@ -32,16 +32,16 @@ rounded--full
 
 ```
 <!-- Available rounded sizes from sharp to pill -->
-<div class="rounded--none">...</div> <!-- 0px -->
-<div class="rounded--xsmall">...</div> <!-- 5px -->
-<div class="rounded--small">...</div> <!-- 7px -->
-<div class="rounded">...</div> <!-- 10px (default) -->
-<div class="rounded--base">...</div> <!-- 10px (explicit base) -->
-<div class="rounded--medium">...</div> <!-- 15px -->
-<div class="rounded--large">...</div> <!-- 20px -->
-<div class="rounded--xlarge">...</div> <!-- 25px -->
-<div class="rounded--xxlarge">...</div> <!-- 30px -->
-<div class="rounded--full">...</div> <!-- 9999px (pill shape) -->
+<div class="rounded--none">...</div>     <!-- 0px -->
+<div class="rounded--xsmall">...</div>   <!-- 5px -->
+<div class="rounded--small">...</div>    <!-- 7px -->
+<div class="rounded">...</div>           <!-- 10px (default) -->
+<div class="rounded--base">...</div>     <!-- 10px (explicit base) -->
+<div class="rounded--medium">...</div>   <!-- 15px -->
+<div class="rounded--large">...</div>    <!-- 20px -->
+<div class="rounded--xlarge">...</div>   <!-- 25px -->
+<div class="rounded--xxlarge">...</div>  <!-- 30px -->
+<div class="rounded--full">...</div>     <!-- 9999px (pill shape) -->
 
 <!-- Or using the base modifier -->
 <div class="rounded--base">...</div>

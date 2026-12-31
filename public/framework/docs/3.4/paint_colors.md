@@ -15,7 +15,7 @@ Every function takes an optional `{ el }`: the id or element whose nearest `.scr
 ```
 // Resolve a token for the current screen mode/theme.
 var fill = TRMNLPaint.bg("red-55", { el: "my-chart" });
-// => solid mode: { color: "rgb(204, 0, 0)", image: null, url: null, size: null }
+// => solid mode:  { color: "rgb(204, 0, 0)", image: null, url: null, size: null }
 // => dither mode: { color: "rgb(255,255,255)", image: "url(...)", url: "data:...", size: 16 }
 
 // The default text color as one plain color, for SVG or canvas text.

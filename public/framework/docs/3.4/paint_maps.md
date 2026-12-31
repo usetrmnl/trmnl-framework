@@ -40,8 +40,8 @@ Adapters shape a resolved `Fill` or `BorderFill` for one specific renderer. They
 // MapLibre: a flat color on solid panels, a registered pattern on 1- and 2-bit screens.
 var water = TRMNLPaint.toMapLibre(TRMNLPaint.slot("map-water", { el: "my-map" }));
 var paint = water.pattern
-  ? { "fill-pattern": water.pattern.id } // dither tile
-  : { "fill-color": water.color }; // solid
+  ? { "fill-pattern": water.pattern.id }   // dither tile
+  : { "fill-color": water.color };         // solid
 
 // A line layer: TRMNLMaps.style() widens a tile line into a fill with the tile after the
 // tiles load; by hand, a solid rail gives you the color and a dashed line takes the ink.
@@ -65,7 +65,7 @@ Every method takes the same optional `{ el }` as the resolvers: the map containe
 
 #### Building the style
 
-- `tiles(preset)`: a tile source, the vector tile URL template, zoom range and attribution. Resolved in order: the argument (`'osm'`, `'trmnl'`, or `{ url, key, preset }` merging over a preset), then the host's `window. __TRMNL_MAPS__.tiles`, then `'osm'`, the public endpoint. A url may carry `{key}`. 
+- `tiles(preset)`: a tile source, the vector tile URL template, zoom range and attribution. Resolved in order: the argument (`'osm'`, `'trmnl'`, or `{ url, key, preset }` merging over a preset), then the host's `window.__TRMNL_MAPS__.tiles`, then `'osm'`, the public endpoint. A url may carry `{key}`. 
 - `style(preset, { el, tiles, labels, buildings })`: a complete MapLibre style for `streets`, `minimal`, `outline` or `blank`, every layer painted from the map slots. `labels: false` drops the labels, `labels: 'major'` keeps the big place names, `buildings: false` drops the footprints. 
 - `options({ el, preset, center, zoom })`: Map options for a still map: the container, every handler and animation off, no controls, the screen's pixel ratio, and the style for the preset. Pass the result to `new maplibregl.Map()`. 
 - `merge(base, overrides)`: a deep merge of two plain objects, where arrays and scalars replace. Layer your own ids, sources and options over the defaults with it. 
@@ -80,7 +80,7 @@ Every method takes the same optional `{ el }` as the resolvers: the map containe
 - `watch(el, buildFn)`: builds the map now and again whenever the device, scale, mode, dark-mode or theme classes change. `buildFn` creates and returns the map; the previous one is removed first and the new one attached. Returns a stop function. 
 - `attach(map, { el })`: registers a map you built yourself: pattern images, the pixel-grid snap, the labels, the attribution and readiness. `watch()` calls it for you. 
 - `ready(map)`: a promise that resolves once the map has drawn everything it knows about. 
-- `settle({ maxWaitMs })`: the bounded wait the runtime runs at the end of a pass, so `window.TRMNL_PLUGINS_READY` flips only once every attached map is idle. Default 6000 ms, or `window. __TRMNL_MAPS_SETTLE_MS__ `. 
+- `settle({ maxWaitMs })`: the bounded wait the runtime runs at the end of a pass, so `window.TRMNL_PLUGINS_READY` flips only once every attached map is idle. Default 6000 ms, or `window.__TRMNL_MAPS_SETTLE_MS__`. 
 - `refresh({ maxWaitMs })`: rebuilds every watched map from the live cascade and settles them, without re-running the pass. For a host that rescales the screen after the pass, the way a screenshot service sets its capture pixel ratio last. 
 - `supported()`: whether this browser can draw a MapLibre map. Without WebGL, `watch()` flags the container `data-map-unsupported` and shows a `.map__fallback` child if you placed one. 
 

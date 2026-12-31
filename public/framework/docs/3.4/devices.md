@@ -90,17 +90,23 @@ Every profile in the registry ships a class. Devices with identical dimensions s
 | `screen--amazon_kindle_voyage` | Amazon Kindle Voyage | lg | 4-bit |
 | `screen--avalue_epd_42s` | Avalue EPD-42S 42" Display Board | lg | 4-bit |
 | `screen--ed133ut2` | ED133UT2 Active Matrix | lg | 4-bit |
-| `screen--generic_16_9` | Generic 16:9 Display | md | 4-bit |
-| `screen--inkplate_10` | Inkplate 10 | md | 4-bit |
+| `screen--frame` | TRMNL Frame | md | 1-bit |
+| `screen--generic_16_9` | Generic 16:9 Display | md | 8-bit |
+| `screen--inkplate_10` | Inkplate 10 | md | 2-bit |
 | `screen--inkplate_13_spectra` | Inkplate 13 Spectra | md | 1-bit |
-| `screen--inkplate_5_2` | Inkplate 5.2 | lg | 4-bit |
+| `screen--inkplate_5_2` | Inkplate 5.2 | lg | 2-bit |
 | `screen--inkplate_6_color` | Inkplate 6COLOR | md | 1-bit |
-| `screen--inkplate_6_plus` | Inkplate 6 Plus | lg | 4-bit |
+| `screen--inkplate_6_plus` | Inkplate 6 Plus | lg | 2-bit |
 | `screen--inky_impression_13_3` | Inky Impression 13.3 | md | 1-bit |
-| `screen--inky_impression_7_3` | Inky Impression 7.3 | md | 1-bit |
+| `screen--inky_impression_4_0` | Inky Impression 4.0 | md | 1-bit |
+| `screen--inky_impression_7_3` | Inky Impression 7.3 | md | 4-bit |
+| `screen--joan_13` | Joan 13 | lg | 4-bit |
+| `screen--joan_6` | Joan 6 | lg | 4-bit |
+| `screen--joan_6_pro` | Joan 6 Pro | lg | 4-bit |
 | `screen--kobo_aura_h2o_2` | Kobo Aura H2O Edition 2 | lg | 4-bit |
 | `screen--kobo_aura_hd` | Kobo Aura HD | md | 4-bit |
 | `screen--kobo_aura_one` | Kobo Aura One | lg | 4-bit |
+| `screen--kobo_clara_2e` | Kobo Clara 2E | md | 4-bit |
 | `screen--kobo_forma` | Kobo Forma | lg | 4-bit |
 | `screen--kobo_glo` | Kobo Glo | md | 4-bit |
 | `screen--kobo_libra_2` | Kobo Libra 2 | md | 4-bit |
@@ -110,14 +116,20 @@ Every profile in the registry ships a class. Devices with identical dimensions s
 | `screen--nook_simple_touch` | Nook Simple Touch | md | 4-bit |
 | `screen--og` | TRMNL OG (B/W/R/Y), Waveshare 7.5" B/W, Waveshare 7.5" B/W/R, Waveshare 7.5" B/W/R/Y | md | 1-bit |
 | `screen--ogv2` | Seeed E1001 Monochrome, Seeed E1002, TRMNL OG (2-bit), Waveshare 4.26" (2-bit), Xteink X4 | md | 2-bit |
+| `screen--onyx_boox_go_10_3_lumi` | Onyx BOOX Go 10.3 (Gen II) Lumi | lg | 8-bit |
 | `screen--onyx_boox_go_7` | Onyx BOOX Go 7 | lg | 4-bit |
 | `screen--onyx_boox_poke_5` | Onyx BOOX Poke 5 | md | 4-bit |
 | `screen--palma` | Onyx BOOX Palma | md | 4-bit |
+| `screen--playdate` | Playdate | md | 1-bit |
 | `screen--remarkable_paper_2` | reMarkable 2 | lg | 4-bit |
 | `screen--seeed_e1003` | Seeed E1003 (4-bit) | lg | 4-bit |
-| `screen--seeed_e1004` | Seeed E1004 | lg | 1-bit |
+| `screen--seeed_e1004` | Seeed E1004 | lg | 4-bit |
+| `screen--seeed_sticky` | Seeed Sticky | md | 2-bit |
 | `screen--v2` | TRMNL X | lg | 4-bit |
 | `screen--waveshare_5_8_bw` | Waveshare 5.83" (Steam Machine) | md | 2-bit |
+| `screen--xteink_x3` | Xteink X3 | md | 2-bit |
+| `screen--zectrix_note4` | Zectrix Note 4 | md | 1-bit |
+| `screen--zectrix_note4c` | Zectrix Note 4C | md | 1-bit |
 
 ### Where Profiles Come From
 

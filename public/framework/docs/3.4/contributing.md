@@ -7,8 +7,8 @@ Everything you need to make your first contribution to the TRMNL Framework: run 
 Clone [github.com/usetrmnl/trmnl-framework](https://github.com/usetrmnl/trmnl-framework). You need Ruby (see `.ruby-version`) and Node (see the `engines` field in `package.json`). Then run two commands.
 
 ```
-bin/setup # gems, npm, token generation, and every CSS build
-bin/dev # server on :3001 with live Sass and Tailwind rebuilds
+bin/setup   # gems, npm, token generation, and every CSS build
+bin/dev     # server on :3001 with live Sass and Tailwind rebuilds
 ```
 
 Open `http://localhost:3001/framework` to view the docs. `server/app/assets/builds/` is gitignored, so re-run `bin/setup` after a pull if the CSS looks stale.

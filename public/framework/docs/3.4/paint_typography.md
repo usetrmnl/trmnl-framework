@@ -32,32 +32,32 @@ The roles map to framework classes: `'chart-label'` to `text--small`; `'value'`,
 
 ```
 TypeSpec = {
-  fontFamily: string | null, // resolved family for the active bundle and density
-  fontSize: string | null, // e.g. "38px" for .value
-  fontWeight: string | null,
-  fontStyle: string | null,
+  fontFamily:      string | null,  // resolved family for the active bundle and density
+  fontSize:        string | null,  // e.g. "38px" for .value
+  fontWeight:      string | null,
+  fontStyle:       string | null,
   fontVariantNumeric: string | null,
   fontVariationSettings: string | null,
   webkitFontSmoothing: string | null,
-  letterSpacing: string | null,
-  lineHeight: string | null,
-  color: string | null, // exact computed color; transparent when text paints with a pattern
-  backgroundColor: string | null, // the color under the text pattern
-  backgroundImage: string | null, // exact computed image; the dither pattern lives here
-  backgroundSize: string | null,
+  letterSpacing:   string | null,
+  lineHeight:      string | null,
+  color:           string | null,  // exact computed color; transparent when text paints with a pattern
+  backgroundColor: string | null,  // the color under the text pattern
+  backgroundImage: string | null,  // exact computed image; the dither pattern lives here
+  backgroundSize:  string | null,
   backgroundPosition: string | null,
   backgroundRepeat:string | null,
-  clip: string | null, // computed background-clip
-  textShadow: string | null, // the stacked drop shadows when a stroke was requested
-  filter: string | null,
-  overflow: string | null,
-  stroke: null | { color, width, radius }, // present only when stroke was requested
+  clip:            string | null,  // computed background-clip
+  textShadow:      string | null,  // the stacked drop shadows when a stroke was requested
+  filter:          string | null,
+  overflow:        string | null,
+  stroke:          null | { color, width, radius },  // present only when stroke was requested
 }
 ```
 
 ```
 // The .value role, size/family/weight resolved for the active bundle + density.
-var big = TRMNLPaint.type("value", { el: "my-chart" }); // -> TypeSpec
+var big = TRMNLPaint.type("value", { el: "my-chart" });       // -> TypeSpec
 var axis = TRMNLPaint.type("chart-label", { el: "my-chart" });
 ```
 

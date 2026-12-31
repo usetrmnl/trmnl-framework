@@ -13,23 +13,23 @@ A dithered line is painted from several stacked layers, so `BorderFill` keeps `s
 
 ```
 BorderFill = {
-  color: string | null, // resolved background-color (solid/black-white modes)
-  image: string | null, // resolved background-image gradient(s); null when "none"
-  url: string | null, // first url(...) ink tile (black/white lines); null otherwise
-  size: string | null, // VERBATIM background-size string (dither lines are list-valued)
-  position: string | null, // VERBATIM background-position string
-  repeat: string | null, // VERBATIM background-repeat string
-  render: { // CSS-declared; copied verbatim by renderer adapters
-    stroke: string | null,
-    width: string | null,
-    height: string | null,
+  color:    string | null,  // resolved background-color (solid/black-white modes)
+  image:    string | null,  // resolved background-image gradient(s); null when "none"
+  url:      string | null,  // first url(...) ink tile (black/white lines); null otherwise
+  size:     string | null,  // VERBATIM background-size string (dither lines are list-valued)
+  position: string | null,  // VERBATIM background-position string
+  repeat:   string | null,  // VERBATIM background-repeat string
+  render: {                  // CSS-declared; copied verbatim by renderer adapters
+    stroke:  string | null,
+    width:   string | null,
+    height:  string | null,
     viewBox: string | null,
-    path1: string | null,
-    color1: string | null,
-    path2: string | null,
-    color2: string | null,
+    path1:   string | null,
+    color1:  string | null,
+    path2:   string | null,
+    color2:  string | null,
   } | null,
-  dir: "h" | "v", // which pseudo/orientation was read
+  dir:      "h" | "v",      // which pseudo/orientation was read
 }
 ```
 
@@ -37,7 +37,7 @@ BorderFill = {
 
 ```
 // Framework border lines, read for the current mode/theme.
-var gridLine = TRMNLPaint.border(65, { el: "my-chart" }); // -> BorderFill
+var gridLine = TRMNLPaint.border(65, { el: "my-chart" });     // -> BorderFill
 var axisLine = TRMNLPaint.border("black", { dir: "v", el: "my-chart" });
 var step40 = TRMNLPaint.border(40, { el: "my-chart" });
 ```

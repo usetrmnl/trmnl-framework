@@ -80,10 +80,10 @@ on-black (optimal)
 
 ```
 <!-- Manually specify background type -->
-<div class="divider--on-white"></div> <!-- For white backgrounds -->
-<div class="divider--on-light"></div> <!-- For light backgrounds -->
-<div class="divider--on-dark"></div> <!-- For dark backgrounds -->
-<div class="divider--on-black"></div> <!-- For black backgrounds -->
+<div class="divider--on-white"></div>  <!-- For white backgrounds -->
+<div class="divider--on-light"></div>  <!-- For light backgrounds -->
+<div class="divider--on-dark"></div>   <!-- For dark backgrounds -->
+<div class="divider--on-black"></div>  <!-- For black backgrounds -->
 
 <!-- Works with vertical dividers too -->
 <div class="divider--v divider--on-white"></div>
