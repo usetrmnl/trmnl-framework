@@ -687,7 +687,8 @@ test('apply helpers write the resolved fill, border, and type longhands', async 
   expect(result.appliedFill.color).toBe(result.fill.color || 'rgba(0, 0, 0, 0)');
   expect(result.appliedFill.image).toBe(result.fill.image || 'none');
   if (result.fill.image) {
-    expect(result.appliedFill.size).toBe(`${result.fill.size}px`);
+    // Chromium writes the implied height out in newer versions.
+    expect([`${result.fill.size}px`, `${result.fill.size}px auto`]).toContain(result.appliedFill.size);
     expect(result.appliedFill.repeat).toBe('repeat');
   }
   expect(result.appliedBorder).toEqual({
