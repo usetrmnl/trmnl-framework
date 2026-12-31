@@ -341,10 +341,10 @@ To take full advantage of TRMNL X's larger display, new size tiers have been add
 Four new sizes for hero-style numbers and display text. See the [Value](/framework/docs/3.4/value) docs for full details.
 
 ```
-<span class="value value--mega">42</span> <!-- 170px -->
-<span class="value value--giga">42</span> <!-- 220px -->
-<span class="value value--tera">42</span> <!-- 290px -->
-<span class="value value--peta">42</span> <!-- 380px -->
+<span class="value value--mega">42</span>    <!-- 170px -->
+<span class="value value--giga">42</span>    <!-- 220px -->
+<span class="value value--tera">42</span>    <!-- 290px -->
+<span class="value value--peta">42</span>    <!-- 380px -->
 
 <!-- Responsive example: xxxlarge on OG, giga on X -->
 <span class="value value--xxxlarge lg:value--giga">42</span>
@@ -355,9 +355,9 @@ Four new sizes for hero-style numbers and display text. See the [Value](/framewo
 Three new large sizes for headings. See the [Title](/framework/docs/3.4/title) docs.
 
 ```
-<span class="title title--large">Heading</span> <!-- 30px -->
-<span class="title title--xlarge">Heading</span> <!-- 35px -->
-<span class="title title--xxlarge">Heading</span> <!-- 40px -->
+<span class="title title--large">Heading</span>     <!-- 30px -->
+<span class="title title--xlarge">Heading</span>    <!-- 35px -->
+<span class="title title--xxlarge">Heading</span>   <!-- 40px -->
 ```
 
 #### Label, Description, Rich Text
@@ -643,8 +643,8 @@ Everything you need to make your first contribution to the TRMNL Framework: run 
 Clone [github.com/usetrmnl/trmnl-framework](https://github.com/usetrmnl/trmnl-framework). You need Ruby (see `.ruby-version`) and Node (see the `engines` field in `package.json`). Then run two commands.
 
 ```
-bin/setup # gems, npm, token generation, and every CSS build
-bin/dev # server on :3001 with live Sass and Tailwind rebuilds
+bin/setup   # gems, npm, token generation, and every CSS build
+bin/dev     # server on :3001 with live Sass and Tailwind rebuilds
 ```
 
 Open `http://localhost:3001/framework` to view the docs. `server/app/assets/builds/` is gitignored, so re-run `bin/setup` after a pull if the CSS looks stale.
@@ -3890,16 +3890,16 @@ rounded--full
 
 ```
 <!-- Available rounded sizes from sharp to pill -->
-<div class="rounded--none">...</div> <!-- 0px -->
-<div class="rounded--xsmall">...</div> <!-- 5px -->
-<div class="rounded--small">...</div> <!-- 7px -->
-<div class="rounded">...</div> <!-- 10px (default) -->
-<div class="rounded--base">...</div> <!-- 10px (explicit base) -->
-<div class="rounded--medium">...</div> <!-- 15px -->
-<div class="rounded--large">...</div> <!-- 20px -->
-<div class="rounded--xlarge">...</div> <!-- 25px -->
-<div class="rounded--xxlarge">...</div> <!-- 30px -->
-<div class="rounded--full">...</div> <!-- 9999px (pill shape) -->
+<div class="rounded--none">...</div>     <!-- 0px -->
+<div class="rounded--xsmall">...</div>   <!-- 5px -->
+<div class="rounded--small">...</div>    <!-- 7px -->
+<div class="rounded">...</div>           <!-- 10px (default) -->
+<div class="rounded--base">...</div>     <!-- 10px (explicit base) -->
+<div class="rounded--medium">...</div>   <!-- 15px -->
+<div class="rounded--large">...</div>    <!-- 20px -->
+<div class="rounded--xlarge">...</div>   <!-- 25px -->
+<div class="rounded--xxlarge">...</div>  <!-- 30px -->
+<div class="rounded--full">...</div>     <!-- 9999px (pill shape) -->
 
 <!-- Or using the base modifier -->
 <div class="rounded--base">...</div>
@@ -8002,7 +8002,7 @@ The runtime starts itself. It runs one pass after the page load event, then runs
 
 - `window.TRMNL_PLUGINS_READY`: `false` while a pass is scheduled or running and `true` once it settles. A screenshot service waits for `true` before it captures. 
 - `window.frameworkReady`: `false` until `markFrameworkReady()` runs. 
-- `window. __TRMNL_BUILD__ `: the build stamp of the loaded `plugins.js`. A released bundle reports its own version (`plugins.js v3.2.0`) and a working checkout reports `plugins.js source`. Read it when an edit does not show up and you suspect a pinned or cached file. 
+- `window.__TRMNL_BUILD__`: the build stamp of the loaded `plugins.js`. A released bundle reports its own version (`plugins.js v3.2.0`) and a working checkout reports `plugins.js source`. Read it when an edit does not show up and you suspect a pinned or cached file. 
 
 #### The Stats Event
 
@@ -8026,7 +8026,7 @@ window.addEventListener("trmnl:terminalize:stats", function (event) {
 
 #### Debug Logging
 
-Set `window. __TRMNL_DEBUG__ = true` before a pass to log what each engine decided. Renders are quiet by default. Engine failures always reach the console, debug flag or not.
+Set `window.__TRMNL_DEBUG__ = true` before a pass to log what each engine decided. Renders are quiet by default. Engine failures always reach the console, debug flag or not.
 
 `plugins.js` also puts `TRMNLPaint`, `TRMNLCharts` and `TRMNLMaps` on `window`. Those are documented on [Paint API](/framework/docs/3.4/paint_api) .
 
@@ -10795,14 +10795,14 @@ Every function returns a `Fill`, a plain object that says what to paint with. A 
 
 ```
 Fill = {
-  color: string | null, // resolved rgb(...); the solid color, or the color under a pattern
-  image: string | null, // full resolved background-image; null when "none"
-  url: string | null, // first url(...) from image; null for gradients / solids
-  size: number | null, // tile size in px (falls back to --dither-bg-size)
+  color: string | null,  // resolved rgb(...); the solid color, or the color under a pattern
+  image: string | null,  // full resolved background-image; null when "none"
+  url:   string | null,  // first url(...) from image; null for gradients / solids
+  size:  number | null,  // tile size in px (falls back to --dither-bg-size)
 }
 
-// url && size => a dither tile pattern
-// color only => a solid
+// url && size  => a dither tile pattern
+// color only   => a solid
 ```
 
 Borders and typography have richer shapes: `BorderFill` is documented on [Painting Borders](/framework/docs/3.4/paint_borders) and `TypeSpec` on [Painting Typography](/framework/docs/3.4/paint_typography) .
@@ -10825,7 +10825,7 @@ Read public var families only. The CSS minifier renames private variables in the
 
 ```
 // A theme publishes a public var on .screen--theme-my-brand:
-// --my-brand-accent: var(--red-50);
+//   --my-brand-accent: var(--red-50);
 // Read it back from JS, resolved for the active mode/theme:
 var accent = TRMNLPaint.cssVar("--my-brand-accent", { el: "my-chart" });
 ```
@@ -10891,7 +10891,7 @@ Every function takes an optional `{ el }`: the id or element whose nearest `.scr
 ```
 // Resolve a token for the current screen mode/theme.
 var fill = TRMNLPaint.bg("red-55", { el: "my-chart" });
-// => solid mode: { color: "rgb(204, 0, 0)", image: null, url: null, size: null }
+// => solid mode:  { color: "rgb(204, 0, 0)", image: null, url: null, size: null }
 // => dither mode: { color: "rgb(255,255,255)", image: "url(...)", url: "data:...", size: 16 }
 
 // The default text color as one plain color, for SVG or canvas text.
@@ -10988,8 +10988,8 @@ var hc = TRMNLPaint.toHighcharts(TRMNLPaint.series(0, 4, { el: "my-chart" }));
 // Any other library: resolve a Fill and translate it however you like.
 var fill = TRMNLPaint.bg("gray-30", { el: "my-chart" });
 var css = fill.image
-  ? fill.image + " repeat" // dither tile
-  : fill.color; // solid
+  ? fill.image + " repeat"   // dither tile
+  : fill.color;              // solid
 ```
 
 ### The TRMNLCharts API
@@ -11171,8 +11171,8 @@ Adapters shape a resolved `Fill` or `BorderFill` for one specific renderer. They
 // MapLibre: a flat color on solid panels, a registered pattern on 1- and 2-bit screens.
 var water = TRMNLPaint.toMapLibre(TRMNLPaint.slot("map-water", { el: "my-map" }));
 var paint = water.pattern
-  ? { "fill-pattern": water.pattern.id } // dither tile
-  : { "fill-color": water.color }; // solid
+  ? { "fill-pattern": water.pattern.id }   // dither tile
+  : { "fill-color": water.color };         // solid
 
 // A line layer: TRMNLMaps.style() widens a tile line into a fill with the tile after the
 // tiles load; by hand, a solid rail gives you the color and a dashed line takes the ink.
@@ -11196,7 +11196,7 @@ Every method takes the same optional `{ el }` as the resolvers: the map containe
 
 #### Building the style
 
-- `tiles(preset)`: a tile source, the vector tile URL template, zoom range and attribution. Resolved in order: the argument (`'osm'`, `'trmnl'`, or `{ url, key, preset }` merging over a preset), then the host's `window. __TRMNL_MAPS__.tiles`, then `'osm'`, the public endpoint. A url may carry `{key}`. 
+- `tiles(preset)`: a tile source, the vector tile URL template, zoom range and attribution. Resolved in order: the argument (`'osm'`, `'trmnl'`, or `{ url, key, preset }` merging over a preset), then the host's `window.__TRMNL_MAPS__.tiles`, then `'osm'`, the public endpoint. A url may carry `{key}`. 
 - `style(preset, { el, tiles, labels, buildings })`: a complete MapLibre style for `streets`, `minimal`, `outline` or `blank`, every layer painted from the map slots. `labels: false` drops the labels, `labels: 'major'` keeps the big place names, `buildings: false` drops the footprints. 
 - `options({ el, preset, center, zoom })`: Map options for a still map: the container, every handler and animation off, no controls, the screen's pixel ratio, and the style for the preset. Pass the result to `new maplibregl.Map()`. 
 - `merge(base, overrides)`: a deep merge of two plain objects, where arrays and scalars replace. Layer your own ids, sources and options over the defaults with it. 
@@ -11211,7 +11211,7 @@ Every method takes the same optional `{ el }` as the resolvers: the map containe
 - `watch(el, buildFn)`: builds the map now and again whenever the device, scale, mode, dark-mode or theme classes change. `buildFn` creates and returns the map; the previous one is removed first and the new one attached. Returns a stop function. 
 - `attach(map, { el })`: registers a map you built yourself: pattern images, the pixel-grid snap, the labels, the attribution and readiness. `watch()` calls it for you. 
 - `ready(map)`: a promise that resolves once the map has drawn everything it knows about. 
-- `settle({ maxWaitMs })`: the bounded wait the runtime runs at the end of a pass, so `window.TRMNL_PLUGINS_READY` flips only once every attached map is idle. Default 6000 ms, or `window. __TRMNL_MAPS_SETTLE_MS__ `. 
+- `settle({ maxWaitMs })`: the bounded wait the runtime runs at the end of a pass, so `window.TRMNL_PLUGINS_READY` flips only once every attached map is idle. Default 6000 ms, or `window.__TRMNL_MAPS_SETTLE_MS__`. 
 - `refresh({ maxWaitMs })`: rebuilds every watched map from the live cascade and settles them, without re-running the pass. For a host that rescales the screen after the pass, the way a screenshot service sets its capture pixel ratio last. 
 - `supported()`: whether this browser can draw a MapLibre map. Without WebGL, `watch()` flags the container `data-map-unsupported` and shows a `.map__fallback` child if you placed one. 
 
@@ -11317,23 +11317,23 @@ A dithered line is painted from several stacked layers, so `BorderFill` keeps `s
 
 ```
 BorderFill = {
-  color: string | null, // resolved background-color (solid/black-white modes)
-  image: string | null, // resolved background-image gradient(s); null when "none"
-  url: string | null, // first url(...) ink tile (black/white lines); null otherwise
-  size: string | null, // VERBATIM background-size string (dither lines are list-valued)
-  position: string | null, // VERBATIM background-position string
-  repeat: string | null, // VERBATIM background-repeat string
-  render: { // CSS-declared; copied verbatim by renderer adapters
-    stroke: string | null,
-    width: string | null,
-    height: string | null,
+  color:    string | null,  // resolved background-color (solid/black-white modes)
+  image:    string | null,  // resolved background-image gradient(s); null when "none"
+  url:      string | null,  // first url(...) ink tile (black/white lines); null otherwise
+  size:     string | null,  // VERBATIM background-size string (dither lines are list-valued)
+  position: string | null,  // VERBATIM background-position string
+  repeat:   string | null,  // VERBATIM background-repeat string
+  render: {                  // CSS-declared; copied verbatim by renderer adapters
+    stroke:  string | null,
+    width:   string | null,
+    height:  string | null,
     viewBox: string | null,
-    path1: string | null,
-    color1: string | null,
-    path2: string | null,
-    color2: string | null,
+    path1:   string | null,
+    color1:  string | null,
+    path2:   string | null,
+    color2:  string | null,
   } | null,
-  dir: "h" | "v", // which pseudo/orientation was read
+  dir:      "h" | "v",      // which pseudo/orientation was read
 }
 ```
 
@@ -11341,7 +11341,7 @@ BorderFill = {
 
 ```
 // Framework border lines, read for the current mode/theme.
-var gridLine = TRMNLPaint.border(65, { el: "my-chart" }); // -> BorderFill
+var gridLine = TRMNLPaint.border(65, { el: "my-chart" });     // -> BorderFill
 var axisLine = TRMNLPaint.border("black", { dir: "v", el: "my-chart" });
 var step40 = TRMNLPaint.border(40, { el: "my-chart" });
 ```
@@ -11471,32 +11471,32 @@ The roles map to framework classes: `'chart-label'` to `text--small`; `'value'`,
 
 ```
 TypeSpec = {
-  fontFamily: string | null, // resolved family for the active bundle and density
-  fontSize: string | null, // e.g. "38px" for .value
-  fontWeight: string | null,
-  fontStyle: string | null,
+  fontFamily:      string | null,  // resolved family for the active bundle and density
+  fontSize:        string | null,  // e.g. "38px" for .value
+  fontWeight:      string | null,
+  fontStyle:       string | null,
   fontVariantNumeric: string | null,
   fontVariationSettings: string | null,
   webkitFontSmoothing: string | null,
-  letterSpacing: string | null,
-  lineHeight: string | null,
-  color: string | null, // exact computed color; transparent when text paints with a pattern
-  backgroundColor: string | null, // the color under the text pattern
-  backgroundImage: string | null, // exact computed image; the dither pattern lives here
-  backgroundSize: string | null,
+  letterSpacing:   string | null,
+  lineHeight:      string | null,
+  color:           string | null,  // exact computed color; transparent when text paints with a pattern
+  backgroundColor: string | null,  // the color under the text pattern
+  backgroundImage: string | null,  // exact computed image; the dither pattern lives here
+  backgroundSize:  string | null,
   backgroundPosition: string | null,
   backgroundRepeat:string | null,
-  clip: string | null, // computed background-clip
-  textShadow: string | null, // the stacked drop shadows when a stroke was requested
-  filter: string | null,
-  overflow: string | null,
-  stroke: null | { color, width, radius }, // present only when stroke was requested
+  clip:            string | null,  // computed background-clip
+  textShadow:      string | null,  // the stacked drop shadows when a stroke was requested
+  filter:          string | null,
+  overflow:        string | null,
+  stroke:          null | { color, width, radius },  // present only when stroke was requested
 }
 ```
 
 ```
 // The .value role, size/family/weight resolved for the active bundle + density.
-var big = TRMNLPaint.type("value", { el: "my-chart" }); // -> TypeSpec
+var big = TRMNLPaint.type("value", { el: "my-chart" });       // -> TypeSpec
 var axis = TRMNLPaint.type("chart-label", { el: "my-chart" });
 ```
 
@@ -13152,10 +13152,10 @@ Every palette maps to one framework class. That class also reports its paint dep
 | `bw` | Black & White (1-bit) | `screen--1bit` | 1 |
 | `gray-4` | 4 Grays (2-bit) | `screen--2bit` | 2 |
 | `gray-16` | 16 Grays (4-bit) | `screen--4bit` | 4 |
-| `gray-256` | Smooth Grayscale (device-quantized) | `screen--4bit` | 4 |
-| `color-3bwr` | Color (3 colors) | `screen--color-3bwr` | 4 |
-| `color-3bwy` | Color (3 colors) | `screen--color-3bwy` | 4 |
-| `color-4bwry` | Color (4 colors) | `screen--color-4bwry` | 4 |
+| `gray-256` | 256 Grays (8-bit) | `screen--4bit` | 4 |
+| `color-3bwr` | Color (3 colors: black, red, white) | `screen--color-3bwr` | 4 |
+| `color-3bwy` | Color (3 colors: black, yellow, white) | `screen--color-3bwy` | 4 |
+| `color-4bwry` | Color (4 colors: black, red, white, yellow) | `screen--color-4bwry` | 4 |
 | `color-6a` | Color (6 colors) | `screen--color-6a` | 4 |
 | `color-7a` | Color (7 colors) | `screen--color-7a` | 4 |
 | `color-12bit` | Color (4096 colors) | `screen--color-full` | 12 |
@@ -14179,17 +14179,23 @@ Every profile in the registry ships a class. Devices with identical dimensions s
 | `screen--amazon_kindle_voyage` | Amazon Kindle Voyage | lg | 4-bit |
 | `screen--avalue_epd_42s` | Avalue EPD-42S 42" Display Board | lg | 4-bit |
 | `screen--ed133ut2` | ED133UT2 Active Matrix | lg | 4-bit |
-| `screen--generic_16_9` | Generic 16:9 Display | md | 4-bit |
-| `screen--inkplate_10` | Inkplate 10 | md | 4-bit |
+| `screen--frame` | TRMNL Frame | md | 1-bit |
+| `screen--generic_16_9` | Generic 16:9 Display | md | 8-bit |
+| `screen--inkplate_10` | Inkplate 10 | md | 2-bit |
 | `screen--inkplate_13_spectra` | Inkplate 13 Spectra | md | 1-bit |
-| `screen--inkplate_5_2` | Inkplate 5.2 | lg | 4-bit |
+| `screen--inkplate_5_2` | Inkplate 5.2 | lg | 2-bit |
 | `screen--inkplate_6_color` | Inkplate 6COLOR | md | 1-bit |
-| `screen--inkplate_6_plus` | Inkplate 6 Plus | lg | 4-bit |
+| `screen--inkplate_6_plus` | Inkplate 6 Plus | lg | 2-bit |
 | `screen--inky_impression_13_3` | Inky Impression 13.3 | md | 1-bit |
-| `screen--inky_impression_7_3` | Inky Impression 7.3 | md | 1-bit |
+| `screen--inky_impression_4_0` | Inky Impression 4.0 | md | 1-bit |
+| `screen--inky_impression_7_3` | Inky Impression 7.3 | md | 4-bit |
+| `screen--joan_13` | Joan 13 | lg | 4-bit |
+| `screen--joan_6` | Joan 6 | lg | 4-bit |
+| `screen--joan_6_pro` | Joan 6 Pro | lg | 4-bit |
 | `screen--kobo_aura_h2o_2` | Kobo Aura H2O Edition 2 | lg | 4-bit |
 | `screen--kobo_aura_hd` | Kobo Aura HD | md | 4-bit |
 | `screen--kobo_aura_one` | Kobo Aura One | lg | 4-bit |
+| `screen--kobo_clara_2e` | Kobo Clara 2E | md | 4-bit |
 | `screen--kobo_forma` | Kobo Forma | lg | 4-bit |
 | `screen--kobo_glo` | Kobo Glo | md | 4-bit |
 | `screen--kobo_libra_2` | Kobo Libra 2 | md | 4-bit |
@@ -14199,14 +14205,20 @@ Every profile in the registry ships a class. Devices with identical dimensions s
 | `screen--nook_simple_touch` | Nook Simple Touch | md | 4-bit |
 | `screen--og` | TRMNL OG (B/W/R/Y), Waveshare 7.5" B/W, Waveshare 7.5" B/W/R, Waveshare 7.5" B/W/R/Y | md | 1-bit |
 | `screen--ogv2` | Seeed E1001 Monochrome, Seeed E1002, TRMNL OG (2-bit), Waveshare 4.26" (2-bit), Xteink X4 | md | 2-bit |
+| `screen--onyx_boox_go_10_3_lumi` | Onyx BOOX Go 10.3 (Gen II) Lumi | lg | 8-bit |
 | `screen--onyx_boox_go_7` | Onyx BOOX Go 7 | lg | 4-bit |
 | `screen--onyx_boox_poke_5` | Onyx BOOX Poke 5 | md | 4-bit |
 | `screen--palma` | Onyx BOOX Palma | md | 4-bit |
+| `screen--playdate` | Playdate | md | 1-bit |
 | `screen--remarkable_paper_2` | reMarkable 2 | lg | 4-bit |
 | `screen--seeed_e1003` | Seeed E1003 (4-bit) | lg | 4-bit |
-| `screen--seeed_e1004` | Seeed E1004 | lg | 1-bit |
+| `screen--seeed_e1004` | Seeed E1004 | lg | 4-bit |
+| `screen--seeed_sticky` | Seeed Sticky | md | 2-bit |
 | `screen--v2` | TRMNL X | lg | 4-bit |
 | `screen--waveshare_5_8_bw` | Waveshare 5.83" (Steam Machine) | md | 2-bit |
+| `screen--xteink_x3` | Xteink X3 | md | 2-bit |
+| `screen--zectrix_note4` | Zectrix Note 4 | md | 1-bit |
+| `screen--zectrix_note4c` | Zectrix Note 4C | md | 1-bit |
 
 ### Where Profiles Come From
 
@@ -19131,7 +19143,7 @@ A map that names no tile source fetches TRMNL's own tiles (`maps.trmnl.com`) its
 
 - `options({ tiles: { url, key } })`: your own source. `url` is a `{z}/{x}/{y}` template and may carry `{key}`, which the key fills. 
 - `options({ tiles: 'trmnl' })`: TRMNL's own source, `maps.trmnl.com`, a Shortbread planet behind a CDN. The docs site and TRMNL's plugins use it. 
-- `window. __TRMNL_MAPS__ = { tiles: { url, key } }`: set by the host per plugin instance, so a plugin author's key or a user's key from the plugin settings reaches the map without a key in the markup. A source named in code wins over it. 
+- `window.__TRMNL_MAPS__ = { tiles: { url, key } }`: set by the host per plugin instance, so a plugin author's key or a user's key from the plugin settings reaches the map without a key in the markup. A source named in code wins over it. 
 
 The style speaks the Shortbread tile schema, so a source has to as well. Keep the OpenStreetMap credit whatever the source: the data is theirs either way.
 

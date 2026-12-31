@@ -130,7 +130,7 @@ The runtime starts itself. It runs one pass after the page load event, then runs
 
 - `window.TRMNL_PLUGINS_READY`: `false` while a pass is scheduled or running and `true` once it settles. A screenshot service waits for `true` before it captures. 
 - `window.frameworkReady`: `false` until `markFrameworkReady()` runs. 
-- `window. __TRMNL_BUILD__ `: the build stamp of the loaded `plugins.js`. A released bundle reports its own version (`plugins.js v3.2.0`) and a working checkout reports `plugins.js source`. Read it when an edit does not show up and you suspect a pinned or cached file. 
+- `window.__TRMNL_BUILD__`: the build stamp of the loaded `plugins.js`. A released bundle reports its own version (`plugins.js v3.2.0`) and a working checkout reports `plugins.js source`. Read it when an edit does not show up and you suspect a pinned or cached file. 
 
 #### The Stats Event
 
@@ -154,7 +154,7 @@ window.addEventListener("trmnl:terminalize:stats", function (event) {
 
 #### Debug Logging
 
-Set `window. __TRMNL_DEBUG__ = true` before a pass to log what each engine decided. Renders are quiet by default. Engine failures always reach the console, debug flag or not.
+Set `window.__TRMNL_DEBUG__ = true` before a pass to log what each engine decided. Renders are quiet by default. Engine failures always reach the console, debug flag or not.
 
 `plugins.js` also puts `TRMNLPaint`, `TRMNLCharts` and `TRMNLMaps` on `window`. Those are documented on Paint API .
 

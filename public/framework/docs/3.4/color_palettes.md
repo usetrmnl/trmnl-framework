@@ -64,10 +64,10 @@ Every palette maps to one framework class. That class also reports its paint dep
 | `bw` | Black & White (1-bit) | `screen--1bit` | 1 |
 | `gray-4` | 4 Grays (2-bit) | `screen--2bit` | 2 |
 | `gray-16` | 16 Grays (4-bit) | `screen--4bit` | 4 |
-| `gray-256` | Smooth Grayscale (device-quantized) | `screen--4bit` | 4 |
-| `color-3bwr` | Color (3 colors) | `screen--color-3bwr` | 4 |
-| `color-3bwy` | Color (3 colors) | `screen--color-3bwy` | 4 |
-| `color-4bwry` | Color (4 colors) | `screen--color-4bwry` | 4 |
+| `gray-256` | 256 Grays (8-bit) | `screen--4bit` | 4 |
+| `color-3bwr` | Color (3 colors: black, red, white) | `screen--color-3bwr` | 4 |
+| `color-3bwy` | Color (3 colors: black, yellow, white) | `screen--color-3bwy` | 4 |
+| `color-4bwry` | Color (4 colors: black, red, white, yellow) | `screen--color-4bwry` | 4 |
 | `color-6a` | Color (6 colors) | `screen--color-6a` | 4 |
 | `color-7a` | Color (7 colors) | `screen--color-7a` | 4 |
 | `color-12bit` | Color (4096 colors) | `screen--color-full` | 12 |

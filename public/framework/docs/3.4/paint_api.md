@@ -89,14 +89,14 @@ Every function returns a `Fill`, a plain object that says what to paint with. A 
 
 ```
 Fill = {
-  color: string | null, // resolved rgb(...); the solid color, or the color under a pattern
-  image: string | null, // full resolved background-image; null when "none"
-  url: string | null, // first url(...) from image; null for gradients / solids
-  size: number | null, // tile size in px (falls back to --dither-bg-size)
+  color: string | null,  // resolved rgb(...); the solid color, or the color under a pattern
+  image: string | null,  // full resolved background-image; null when "none"
+  url:   string | null,  // first url(...) from image; null for gradients / solids
+  size:  number | null,  // tile size in px (falls back to --dither-bg-size)
 }
 
-// url && size => a dither tile pattern
-// color only => a solid
+// url && size  => a dither tile pattern
+// color only   => a solid
 ```
 
 Borders and typography have richer shapes: `BorderFill` is documented on [Painting Borders](/framework/docs/3.4/paint_borders) and `TypeSpec` on [Painting Typography](/framework/docs/3.4/paint_typography) .
@@ -119,7 +119,7 @@ Read public var families only. The CSS minifier renames private variables in the
 
 ```
 // A theme publishes a public var on .screen--theme-my-brand:
-// --my-brand-accent: var(--red-50);
+//   --my-brand-accent: var(--red-50);
 // Read it back from JS, resolved for the active mode/theme:
 var accent = TRMNLPaint.cssVar("--my-brand-accent", { el: "my-chart" });
 ```

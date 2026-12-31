@@ -37,8 +37,8 @@ var hc = TRMNLPaint.toHighcharts(TRMNLPaint.series(0, 4, { el: "my-chart" }));
 // Any other library: resolve a Fill and translate it however you like.
 var fill = TRMNLPaint.bg("gray-30", { el: "my-chart" });
 var css = fill.image
-  ? fill.image + " repeat" // dither tile
-  : fill.color; // solid
+  ? fill.image + " repeat"   // dither tile
+  : fill.color;              // solid
 ```
 
 ### The TRMNLCharts API

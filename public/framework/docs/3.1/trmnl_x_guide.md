@@ -35,10 +35,10 @@ To take full advantage of TRMNL X's larger display, new size tiers have been add
 Four new sizes for hero-style numbers and display text. See the [Value](/framework/docs/3.1/value) docs for full details.
 
 ```
-<span class="value value--mega">42</span> <!-- 170px -->
-<span class="value value--giga">42</span> <!-- 220px -->
-<span class="value value--tera">42</span> <!-- 290px -->
-<span class="value value--peta">42</span> <!-- 380px -->
+<span class="value value--mega">42</span>    <!-- 170px -->
+<span class="value value--giga">42</span>    <!-- 220px -->
+<span class="value value--tera">42</span>    <!-- 290px -->
+<span class="value value--peta">42</span>    <!-- 380px -->
 
 <!-- Responsive example: xxxlarge on OG, giga on X -->
 <span class="value value--xxxlarge lg:value--giga">42</span>
@@ -49,9 +49,9 @@ Four new sizes for hero-style numbers and display text. See the [Value](/framewo
 Three new large sizes for headings. See the [Title](/framework/docs/3.1/title) docs.
 
 ```
-<span class="title title--large">Heading</span> <!-- 30px -->
-<span class="title title--xlarge">Heading</span> <!-- 35px -->
-<span class="title title--xxlarge">Heading</span> <!-- 40px -->
+<span class="title title--large">Heading</span>     <!-- 30px -->
+<span class="title title--xlarge">Heading</span>    <!-- 35px -->
+<span class="title title--xxlarge">Heading</span>   <!-- 40px -->
 ```
 
 #### Label, Description, Rich Text
