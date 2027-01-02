@@ -418,6 +418,7 @@ function measureTextWidthNowrap(element, text, computed) {
   probe.style.width = 'auto';
   probe.style.whiteSpace = 'nowrap';
   probe.style.overflow = 'visible';
+  probe.style.maxHeight = 'none';
   probe.style.font = computed.font;
   probe.style.fontFamily = computed.fontFamily;
   probe.style.fontSize = computed.fontSize;
@@ -538,6 +539,7 @@ function clampElementToLines(element, maxLines) {
       probe.style.whiteSpace = 'pre-line';
       probe.style.wordBreak = 'normal';
       probe.style.overflow = 'visible';
+      probe.style.maxHeight = 'none';
       probe.style.font = computed.font;
       probe.style.fontFamily = computed.fontFamily;
       probe.style.fontSize = computed.fontSize;
@@ -593,6 +595,7 @@ function clampElementToLines(element, maxLines) {
     probe.style.whiteSpace = 'pre-line';
     probe.style.wordBreak = 'normal';
     probe.style.overflow = 'visible';
+    probe.style.maxHeight = 'none';
     probe.style.font = computed.font;
     probe.style.fontFamily = computed.fontFamily;
     probe.style.fontSize = computed.fontSize;
@@ -3107,13 +3110,23 @@ function resetContentLimit(el) {
   }
 }
 
+// Loads the fonts that content--small switches to. Before they load, text is measured in a narrower fallback
+// font and runs past the limit once the real one draws.
+async function loadSmallContentFonts(targets, maxWaitMs = 1500) {
+  targets.forEach((el) => el.classList.add('content--small'));
+  void document.body.offsetHeight; // the layout starts the font requests
+  await Promise.race([document.fonts.ready, new Promise((resolve) => setTimeout(resolve, maxWaitMs))]);
+  targets.forEach((el) => el.classList.remove('content--small'));
+}
+
 // Apply content limits to all content elements
-function applyContentLimits() {
+async function applyContentLimits() {
   const targets = Array.from(document.querySelectorAll('[data-content-limiter="true"]'));
   // Reset every target to its pristine state before any measurement so budgets
   // (including sibling-based ones in flex columns) are computed against
   // full-height content, not the previous run's already-limited layout.
   targets.forEach((el) => resetContentLimit(el));
+  if (targets.length) await loadSmallContentFonts(targets);
   const budgetMs = 12;
   let queue = [...targets];
   const processOne = (el) => {

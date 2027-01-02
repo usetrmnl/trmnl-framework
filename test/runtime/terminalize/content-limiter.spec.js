@@ -93,3 +93,24 @@ test('removes limiter-generated clamp state when text-only content has room agai
   });
   expectNoUnexpectedErrors(browserSignals, await runtimeSignals(page));
 });
+
+const longText = Array.from({ length: 40 }, (_, index) => `Sentence number ${index + 1} of a long text.`).join(' ');
+
+for (const [name, html] of [
+  ['plain text', `<div id="limited" class="content" data-content-limiter="true" data-content-max-height="160">${longText}</div>`],
+  ['plain text aligned by pixel-perfect', `<div id="limited" class="content" data-content-limiter="true" data-content-max-height="160" data-pixel-perfect="true">${longText}</div>`],
+  ['a paragraph aligned by pixel-perfect', `<div id="limited" class="content" data-content-limiter="true" data-content-max-height="160"><p data-pixel-perfect="true">${longText}</p></div>`],
+]) {
+  test(`ends ${name} with dots and cuts no line in the small font`, async ({ page }) => {
+    await openRuntimePage(page);
+    await mountFixture(page, { html, css: '#limited { width: 365px; }' });
+
+    await runTerminalize(page);
+
+    const limited = await page.locator('#limited').evaluate((element) => ({
+      endsWithDots: element.textContent.trim().endsWith('...'),
+      hiddenPixels: element.scrollHeight - element.clientHeight,
+    }));
+    expect(limited).toEqual({ endsWithDots: true, hiddenPixels: 0 });
+  });
+}
