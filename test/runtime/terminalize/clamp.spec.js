@@ -251,3 +251,20 @@ for (const [screenName, screenClasses, screenCss] of scaledScreens) {
     expectNoUnexpectedErrors(browserSignals, await runtimeSignals(page));
   });
 }
+
+test('cuts a one-line clamp whose element sets its own width class', async ({ page }) => {
+  await openRuntimePage(page);
+  await mountFixture(page, {
+    html: `<div class="flex flex--row gap" style="width: 300px"><span class="label">12 Jan</span><span id="sized" class="title title--small grow w--0" data-clamp="1">${clampText}</span></div>`,
+  });
+
+  await runTerminalize(page);
+
+  const sized = await page.locator('#sized').evaluate((element) => ({
+    text: element.textContent,
+    clientWidth: element.clientWidth,
+    scrollWidth: element.scrollWidth,
+  }));
+  expect(sized.text).toMatch(/^Terminalize .*\.\.\.$/);
+  expect(sized.scrollWidth).toBeLessThanOrEqual(sized.clientWidth);
+});

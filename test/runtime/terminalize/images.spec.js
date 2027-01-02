@@ -107,3 +107,24 @@ test('arms adaptive images and wraps a title-bar icon only once', async ({ page 
   expect(state.stats.every((stats) => stats.engineNames.includes('Adaptive images'))).toBe(true);
   expectNoUnexpectedErrors(browserSignals, state);
 });
+
+for (const [viewName, heightVariable] of [['full', '--title-bar-image-height'], ['quadrant', '--title-bar-small-image-height']]) {
+  test(`draws an adaptive title-bar icon whose SVG has no size on a 1-bit ${viewName} view`, async ({ page }) => {
+    const unsizedIcon = `data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M2 2h20v20H2z"/></svg>')}`;
+    await openRuntimePage(page);
+    await mountFixture(page, {
+      html: `<div class="view view--${viewName}"><div class="layout"></div><div class="title_bar"><img class="image image--adaptive" src="${unsizedIcon}" alt=""><span class="title">Icon</span></div></div>`,
+      screenClasses: ['screen--1bit'],
+    });
+    await runTerminalize(page);
+
+    const icon = await page.locator('.title_bar img').evaluate((image, variable) => {
+      const probe = image.closest('.title_bar').appendChild(document.createElement('div'));
+      probe.style.cssText = `position: absolute; height: var(${variable});`;
+      const { width, height } = image.getBoundingClientRect();
+      return { width, height, expected: probe.getBoundingClientRect().height };
+    }, heightVariable);
+    expect(icon.height).toBeCloseTo(icon.expected, 1);
+    expect(icon.width).toBeCloseTo(icon.expected, 1);
+  });
+}

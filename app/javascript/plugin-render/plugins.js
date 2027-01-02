@@ -414,6 +414,8 @@ function measureTextWidthNowrap(element, text, computed) {
   container.style.contain = 'layout';
   const probe = element.cloneNode(false);
   probe.style.display = 'inline-block';
+  // The copy keeps the element's classes, and a w--0 among them would measure every text as 0px wide.
+  probe.style.width = 'auto';
   probe.style.whiteSpace = 'nowrap';
   probe.style.overflow = 'visible';
   probe.style.font = computed.font;
