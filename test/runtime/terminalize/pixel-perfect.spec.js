@@ -179,3 +179,56 @@ test('reads the depth the cascade published, not the first mode class it finds',
 
   expectNoUnexpectedErrors(browserSignals, await runtimeSignals(page));
 });
+
+test('aligns each text block inside a wrapper and keeps its element', async ({ page }) => {
+  const browserSignals = await openRuntimePage(page);
+  const blocks = '<p class="title">Plain title</p><div><p class="description">A description inside another box</p></div>';
+  await mountFixture(page, {
+    html: `<div id="pixel-wrapper" data-pixel-perfect="true">${blocks}</div>`,
+  });
+
+  await runTerminalize(page);
+  const readBlocks = () => page.locator('#pixel-wrapper').evaluate((wrapper) => Array.from(wrapper.querySelectorAll('p')).map((block) => ({
+    className: block.className,
+    text: block.textContent,
+    lines: block.querySelectorAll(':scope > span').length,
+    processed: block.getAttribute('data-pixel-processed'),
+  })));
+  const aligned = [
+    { className: 'title', text: 'Plain title', lines: 1, processed: 'true' },
+    { className: 'description', text: 'A description inside another box', lines: 1, processed: 'true' },
+  ];
+  expect(await readBlocks()).toEqual(aligned);
+
+  await runTerminalize(page);
+  expect(await readBlocks()).toEqual(aligned);
+  expectNoUnexpectedErrors(browserSignals, await runtimeSignals(page));
+});
+
+test('aligns a text block beside an inline element it leaves as written', async ({ page }) => {
+  await openRuntimePage(page);
+  await mountFixture(page, {
+    html: '<div id="pixel-wrapper" data-pixel-perfect="true"><p class="title">Plain title</p><span class="label">Label</span></div>',
+  });
+
+  await runTerminalize(page);
+
+  expect(await page.locator('#pixel-wrapper').evaluate((wrapper) => Array.from(wrapper.children)
+    .map((child) => [child.className, child.textContent, child.children.length])))
+    .toEqual([['title', 'Plain title', 1], ['label', 'Label', 0]]);
+});
+
+for (const [name, markup] of [
+  ['inline elements in a sentence', 'Due <b>today</b> at noon'],
+  ['a line break', 'First line<br>Second line'],
+  ['an icon beside text', '<img alt=""> Sunny'],
+]) {
+  test(`leaves ${name} as written`, async ({ page }) => {
+    await openRuntimePage(page);
+    await mountFixture(page, { html: `<div id="pixel-wrapper" data-pixel-perfect="true">${markup}</div>` });
+
+    await runTerminalize(page);
+
+    expect(await page.locator('#pixel-wrapper').evaluate((wrapper) => wrapper.innerHTML)).toBe(markup);
+  });
+}

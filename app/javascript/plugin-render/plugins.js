@@ -2392,6 +2392,20 @@ function pixelPerfectTargets() {
   });
 }
 
+// The elements whose text can become lines without losing markup: the target itself when it holds only
+// text, else the text blocks inside it. Text beside inline elements is left as written.
+function pixelPerfectTextBlocks(element) {
+  if (!element.children.length) return [element];
+
+  const hasOwnText = Array.from(element.childNodes)
+    .some((node) => node.nodeType === Node.TEXT_NODE && node.textContent.trim());
+  if (hasOwnText) return [];
+
+  return Array.from(element.children)
+    .filter((child) => getComputedStyle(child).display === 'block')
+    .flatMap(pixelPerfectTextBlocks);
+}
+
 function pixelPerfectFonts() {
   // Undo the previous pass before anything is measured. This runs ahead of the
   // bit-depth guard on purpose: switching a screen into a mode this engine must
@@ -2422,8 +2436,10 @@ function pixelPerfectFonts() {
     }
   });
 
-  // Second pass: the same targets, minus anything a nested call already handled
-  const allTargets = pixelPerfectElements.filter(el => !el.hasAttribute('data-pixel-processed'));
+  // Second pass: the text blocks of each target that holds no other target
+  const allTargets = pixelPerfectElements
+    .filter(el => !el.querySelector('[data-pixel-perfect="true"]'))
+    .flatMap(pixelPerfectTextBlocks);
 
   
 
@@ -2433,14 +2449,6 @@ function pixelPerfectFonts() {
     // Targets are already limited to 1-bit and 2-bit screens
 
     try {
-      // Skip if this element contains other pixel-perfect elements
-      // This double-check ensures we're not processing containers
-      const hasPixelPerfectChildren = element.querySelector('[data-pixel-perfect="true"]');
-      if (hasPixelPerfectChildren) {
-        element.setAttribute('data-pixel-processed', 'true');
-        return;
-      }
-      
       // Check if the element is center-aligned before modifying it
       const style = window.getComputedStyle(element);
       const isCentered = style.textAlign === 'center';
