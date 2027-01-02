@@ -52,6 +52,11 @@
             }
         }
 
+        // An SVG with a viewBox and no width or height lays out at 0px without this.
+        .image--adaptive {
+            height: var(--title-bar-image-height);
+        }
+
         // Paint fields only; the mask and sizing stay with image--adaptive.
         img.image--adaptive[data-adaptive] {
             background-color: var(--framework-slot-title-bar-icon-color, var(--framework-semantic-icon-color, var(--framework-semantic-text-primary-text-color, currentColor)));
@@ -152,6 +157,10 @@
 
         .image {
             max-height: var(--title-bar-small-image-height);
+        }
+
+        .image--adaptive {
+            height: var(--title-bar-small-image-height);
         }
     }
 

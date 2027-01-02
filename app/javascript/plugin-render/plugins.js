@@ -414,8 +414,11 @@ function measureTextWidthNowrap(element, text, computed) {
   container.style.contain = 'layout';
   const probe = element.cloneNode(false);
   probe.style.display = 'inline-block';
+  // The copy keeps the element's classes, and a w--0 among them would measure every text as 0px wide.
+  probe.style.width = 'auto';
   probe.style.whiteSpace = 'nowrap';
   probe.style.overflow = 'visible';
+  probe.style.maxHeight = 'none';
   probe.style.font = computed.font;
   probe.style.fontFamily = computed.fontFamily;
   probe.style.fontSize = computed.fontSize;
@@ -536,6 +539,7 @@ function clampElementToLines(element, maxLines) {
       probe.style.whiteSpace = 'pre-line';
       probe.style.wordBreak = 'normal';
       probe.style.overflow = 'visible';
+      probe.style.maxHeight = 'none';
       probe.style.font = computed.font;
       probe.style.fontFamily = computed.fontFamily;
       probe.style.fontSize = computed.fontSize;
@@ -591,6 +595,7 @@ function clampElementToLines(element, maxLines) {
     probe.style.whiteSpace = 'pre-line';
     probe.style.wordBreak = 'normal';
     probe.style.overflow = 'visible';
+    probe.style.maxHeight = 'none';
     probe.style.font = computed.font;
     probe.style.fontFamily = computed.fontFamily;
     probe.style.fontSize = computed.fontSize;
@@ -2392,6 +2397,20 @@ function pixelPerfectTargets() {
   });
 }
 
+// The elements whose text can become lines without losing markup: the target itself when it holds only
+// text, else the text blocks inside it. Text beside inline elements is left as written.
+function pixelPerfectTextBlocks(element) {
+  if (!element.children.length) return [element];
+
+  const hasOwnText = Array.from(element.childNodes)
+    .some((node) => node.nodeType === Node.TEXT_NODE && node.textContent.trim());
+  if (hasOwnText) return [];
+
+  return Array.from(element.children)
+    .filter((child) => getComputedStyle(child).display === 'block')
+    .flatMap(pixelPerfectTextBlocks);
+}
+
 function pixelPerfectFonts() {
   // Undo the previous pass before anything is measured. This runs ahead of the
   // bit-depth guard on purpose: switching a screen into a mode this engine must
@@ -2422,8 +2441,10 @@ function pixelPerfectFonts() {
     }
   });
 
-  // Second pass: the same targets, minus anything a nested call already handled
-  const allTargets = pixelPerfectElements.filter(el => !el.hasAttribute('data-pixel-processed'));
+  // Second pass: the text blocks of each target that holds no other target
+  const allTargets = pixelPerfectElements
+    .filter(el => !el.querySelector('[data-pixel-perfect="true"]'))
+    .flatMap(pixelPerfectTextBlocks);
 
   
 
@@ -2433,14 +2454,6 @@ function pixelPerfectFonts() {
     // Targets are already limited to 1-bit and 2-bit screens
 
     try {
-      // Skip if this element contains other pixel-perfect elements
-      // This double-check ensures we're not processing containers
-      const hasPixelPerfectChildren = element.querySelector('[data-pixel-perfect="true"]');
-      if (hasPixelPerfectChildren) {
-        element.setAttribute('data-pixel-processed', 'true');
-        return;
-      }
-      
       // Check if the element is center-aligned before modifying it
       const style = window.getComputedStyle(element);
       const isCentered = style.textAlign === 'center';
@@ -3097,13 +3110,23 @@ function resetContentLimit(el) {
   }
 }
 
+// Loads the fonts that content--small switches to. Before they load, text is measured in a narrower fallback
+// font and runs past the limit once the real one draws.
+async function loadSmallContentFonts(targets, maxWaitMs = 1500) {
+  targets.forEach((el) => el.classList.add('content--small'));
+  void document.body.offsetHeight; // the layout starts the font requests
+  await Promise.race([document.fonts.ready, new Promise((resolve) => setTimeout(resolve, maxWaitMs))]);
+  targets.forEach((el) => el.classList.remove('content--small'));
+}
+
 // Apply content limits to all content elements
-function applyContentLimits() {
+async function applyContentLimits() {
   const targets = Array.from(document.querySelectorAll('[data-content-limiter="true"]'));
   // Reset every target to its pristine state before any measurement so budgets
   // (including sibling-based ones in flex columns) are computed against
   // full-height content, not the previous run's already-limited layout.
   targets.forEach((el) => resetContentLimit(el));
+  if (targets.length) await loadSmallContentFonts(targets);
   const budgetMs = 12;
   let queue = [...targets];
   const processOne = (el) => {

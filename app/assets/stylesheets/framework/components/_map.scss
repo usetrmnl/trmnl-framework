@@ -53,7 +53,8 @@
         bottom: 0;
         z-index: 1;
         pointer-events: none;
-        padding: 0 calc(var(--gap) / 2);
+        // The line is shorter than the font, so without the 2px the map's edge cuts the tail of a p.
+        padding: 0 calc(var(--gap) / 2) 2px;
         font-family: var(--label-small-font-family);
         font-size: var(--label-small-font-size);
         font-weight: var(--label-small-font-weight);

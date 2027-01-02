@@ -537,3 +537,27 @@ test('attaches, fits, readies and settles maps, and rebuilds watched maps on a s
   expect(await page.evaluate(() => window.__TRMNL_MAP_WATCH__.builds)).toBe(3);
   expectNoUnexpectedErrors(browserSignals, await runtimeSignals(page));
 });
+
+for (const [screenName, screenClasses] of [['TRMNL OG', []], ['TRMNL X', ['screen--v2', 'screen--4bit']]]) {
+  test(`keeps the tails of the data credit inside the map on ${screenName}`, async ({ page }) => {
+    await openRuntimePage(page);
+    await mountFixture(page, {
+      html: '<div class="map" style="width: 400px; height: 200px"><span class="map__attribution">© OpenStreetMap contributors</span></div>',
+      css: '.screen { --pixel-ratio: 1 !important; }',
+      screenClasses,
+    });
+
+    const { inkBottom, mapBottom } = await page.locator('.map__attribution').evaluate((credit) => {
+      const baseline = credit.appendChild(document.createElement('span'));
+      baseline.style.cssText = 'display: inline-block; width: 0; height: 0;';
+      const canvas = document.createElement('canvas').getContext('2d');
+      const style = getComputedStyle(credit);
+      canvas.font = `${style.fontWeight} ${parseFloat(style.fontSize) * 20}px ${style.fontFamily}`;
+      return {
+        inkBottom: baseline.getBoundingClientRect().bottom + canvas.measureText('p').actualBoundingBoxDescent / 20,
+        mapBottom: credit.parentElement.getBoundingClientRect().bottom,
+      };
+    });
+    expect(inkBottom).toBeLessThanOrEqual(mapBottom);
+  });
+}
